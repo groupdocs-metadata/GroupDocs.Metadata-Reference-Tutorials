@@ -1,21 +1,25 @@
 ---
-date: '2026-10-01'
-description: Leer hoe u zip-metadata in Java kunt extraheren en wachtwoord‑beveiligde
-  ZIP‑archieven kunt lezen met GroupDocs.Metadata voor Java. Deze gids toont stap‑voor‑stap
-  het extraheren van opmerkingen en andere archief‑metadata.
+date: '2026-12-11'
+description: Leer hoe je zip-metadata in Java kunt extraheren en wachtwoord‑beveiligde
+  ZIP‑archieven kunt lezen met GroupDocs.Metadata voor Java. Deze stapsgewijze handleiding
+  laat zien hoe je opmerkingen kunt ophalen, het aantal items kunt tellen en grote
+  of versleutelde archieven efficiënt kunt verwerken.
+images:
+- /java/archive-formats/extract-zip-metadata-groupdocs-java-guide/og-image.png
 keywords:
 - extract zip metadata java
-- GroupDocs.Metadata for Java
-- digital archive management
-lastmod: '2026-10-01'
-og_description: Zip-metadata in Java extraheren met GroupDocs.Metadata. Volg deze
-  stap‑voor‑stap Java‑tutorial om ZIP‑opmerkingen te lezen, wachtwoord‑beveiligde
-  archieven te verwerken en grote bestanden efficiënt te verwerken.
+- read password protected zip
+- GroupDocs.Metadata Java
+- archive metadata extraction
+lastmod: '2026-12-11'
+og_description: Zip-metadata in Java extraheren met GroupDocs.Metadata. Deze tutorial
+  legt uit hoe je ZIP‑opmerkingen kunt lezen, het aantal items kunt tellen en wachtwoord‑beveiligde
+  archieven in Java kunt openen, plus prestatie‑tips voor grote bestanden.
 og_image_alt: Screenshot of Java code extracting ZIP metadata with GroupDocs.Metadata
-og_title: Zip-metadata in Java extraheren met GroupDocs.Metadata – snelle gids
+og_title: Zip-metadata in Java extraheren met GroupDocs.Metadata – uitgebreide gids
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-01'
+  dateModified: '2026-12-11'
   description: Learn how to extract zip metadata java and read password‑protected
     ZIP archives using GroupDocs.Metadata for Java. This guide shows step‑by‑step
     extraction of comments and other archive metadata.
@@ -60,46 +64,45 @@ tags:
 - zip metadata
 - GroupDocs.Metadata
 - Java archive processing
+- read password protected zip
+- extract zip metadata java
 title: Hoe zip-metadata in Java te extraheren met GroupDocs.Metadata
 type: docs
 url: /nl/java/archive-formats/extract-zip-metadata-groupdocs-java-guide/
 weight: 1
 ---
 
-# Hoe zip‑metadata in Java te extraheren met GroupDocs.Metadata
+# Hoe zip-metadata te extraheren met Java en GroupDocs.Metadata
 
-In deze uitgebreide tutorial leer je hoe je **zip‑metadata java** kunt extraheren en wachtwoord‑beveiligde ZIP‑archieven kunt lezen met GroupDocs.Metadata. Aan het einde kun je de optionele commentaar‑string ophalen, het aantal items tellen en bestands‑niveau eigenschappen inspecteren – allemaal zonder het archief handmatig te openen. Deze mogelijkheid is essentieel voor geautomatiseerde archiveringssystemen, back‑up verificatie‑pijplijnen en content‑managementplatforms die programmatisch archiefdetails moeten tonen.
+In deze uitgebreide tutorial leer je hoe je **extract zip metadata java** en wachtwoord‑beveiligde ZIP‑archieven kunt lezen met GroupDocs.Metadata. Aan het einde kun je de optionele commentaar‑string ophalen, het aantal items tellen en bestands‑niveau eigenschappen inspecteren — allemaal zonder het archief handmatig te openen. Deze mogelijkheid is essentieel voor geautomatiseerde archiveringssystemen, back‑up verificatie‑pijplijnen en content‑managementplatforms die archiefdetails programmatisch moeten weergeven.
 
 ## Snelle antwoorden
-- **Wat betekent “extract zip metadata java”?** Het betekent het ophalen van het commentaarveld en andere beschrijvende informatie die in een ZIP‑archief is opgeslagen met Java‑code.  
-- **Welke bibliotheek is het beste voor deze taak?** GroupDocs.Metadata voor Java biedt een beknopte, high‑level API die de details van het ZIP‑formaat abstraheert.  
-- **Heb ik een licentie nodig?** Er is een gratis proefversie beschikbaar, maar een permanente licentie is vereist voor productie‑implementaties.  
-- **Kan ik grote ZIP‑bestanden verwerken?** Ja – verwerk ze in batches en gebruik Java’s `ExecutorService` voor parallelle extractie.  
-- **Is deze aanpak thread‑safe?** De bibliotheek is thread‑safe zolang elke thread werkt met zijn eigen `Metadata`‑instantie.
+- **What does “extract zip metadata java” mean?** Het betekent het ophalen van het commentaarveld en andere beschrijvende informatie die in een ZIP‑archief is opgeslagen met Java‑code.  
+- **Which library is best for this task?** GroupDocs.Metadata for Java biedt een beknopte, high‑level API die de details van het ZIP‑formaat abstraheert.  
+- **Do I need a license?** Een gratis proefversie is beschikbaar, maar een permanente licentie is vereist voor productie‑implementaties.  
+- **Can I process large ZIP files?** Ja — verwerk ze in batches en gebruik Java’s `ExecutorService` voor parallelle extractie.  
+- **Is this approach thread‑safe?** De bibliotheek is thread‑safe zolang elke thread werkt met zijn eigen `Metadata`‑instantie.  
 
-## Hoe zip‑commentaren te extraheren met GroupDocs.Metadata
+## Hoe zip metadata java te extraheren?
+Laad het ZIP‑bestand met een `Metadata`‑object en roep `getRootPackageGeneric().getComment()` aan om de commentaar‑string te verkrijgen, gebruik vervolgens `getTotalEntries()` voor het aantal items. Dit twee‑stappenpatroon werkt voor zowel gewone als wachtwoord‑beveiligde archieven, waardoor handmatige stream‑verwerking overbodig wordt.
 
-`Metadata` is de entry‑point‑klasse voor het lezen van archiefinformatie. `getRootPackageGeneric()` retourneert het generieke root‑package dat het archief vertegenwoordigt.
-
-Laad het ZIP‑archief en lees het commentaar in slechts twee regels code. Deze directe‑antwoord‑paragraaf beantwoordt de vraag onmiddellijk: je maakt een `Metadata`‑object dat naar het ZIP‑bestand wijst, en roept vervolgens `getRootPackageGeneric().getComment()` aan om de commentaar‑string te verkrijgen. Dezelfde `Metadata`‑instantie geeft je ook snel een telling van de items via `getTotalEntries()`. Deze aanpak vermijdt low‑level stream‑handling en werkt zowel voor gewone als wachtwoord‑beveiligde archieven.
+### Wat is de `Metadata`‑klasse?
+`Metadata` is de primaire toegangsklasse voor het lezen van archiefinformatie in GroupDocs.Metadata. Het omvat bestands‑systeemtoegang, decryptie en format‑parsing, waardoor je met elk ondersteund archieftype kunt werken via een uniforme API.
 
 ### Waarom GroupDocs.Metadata voor Java gebruiken?
-
 GroupDocs.Metadata ondersteunt **5 belangrijke archiefformaten** (ZIP, RAR, 7z, TAR, GZIP) en kan archieven verwerken met **tot 10 000 items** zonder het volledige bestand in het geheugen te laden. De ingebouwde foutafhandeling vermindert de noodzaak voor aangepaste try‑catch‑logica, en de API werkt op Java 8‑tot‑17, wat brede compatibiliteit met moderne projecten garandeert.
 
-### Vereisten
+## Vereisten
 - Java Development Kit (JDK) 8 of nieuwer geïnstalleerd.  
 - Een IDE zoals IntelliJ IDEA, Eclipse of NetBeans.  
 - Basiskennis van Java (klassen, try‑with‑resources, streams).  
 - GroupDocs.Metadata‑bibliotheek toegevoegd via Maven of als handmatige JAR.
 
-### Vereiste bibliotheken
+## Vereiste bibliotheken
+Voeg de GroupDocs.Metadata‑bibliotheek toe. Je kunt deze via Maven toevoegen voor afhankelijkheidsbeheer of direct downloaden van de GroupDocs‑website.
 
-Neem de GroupDocs.Metadata‑bibliotheek op. Je kunt deze via Maven toevoegen voor dependency‑beheer of direct downloaden van de GroupDocs‑website.
-
-#### Maven‑configuratie
-
-Voeg de GroupDocs‑repository en de metadata‑dependency toe aan je `pom.xml`‑bestand:
+### Maven‑configuratie
+Voeg de GroupDocs‑repository en de metadata‑afhankelijkheid toe aan je `pom.xml`‑bestand:
 
 ```xml
 <repositories>
@@ -119,18 +122,16 @@ Voeg de GroupDocs‑repository en de metadata‑dependency toe aan je `pom.xml`�
 </dependencies>
 ```
 
-#### Directe download
+### Directe download
+Download anders de nieuwste versie van GroupDocs.Metadata voor Java van [GroupDocs.Metadata Java download page](https://releases.groupdocs.com/metadata/java/). Voeg het gedownloade JAR‑bestand toe aan het build‑pad van je project.
 
-Download anders de nieuwste versie van GroupDocs.Metadata voor Java vanaf de [GroupDocs.Metadata Java download page](https://releases.groupdocs.com/metadata/java/). Voeg het gedownloade JAR‑bestand toe aan het build‑pad van je project.
-
-#### Stappen voor licentie‑acquisitie
+### Stappen voor licentie‑acquisitie
 - **Free trial:** Begin met een gratis proefversie die beschikbaar is op de GroupDocs‑website.  
-- **Temporary license:** Verkrijg een tijdelijke licentie voor volledige toegang via [GroupDocs Licensing](https://purchase.groupdocs.com/temporary-license/).  
+- **Temporary license:** Verkrijg een tijdelijke licentie voor volledige toegang door te bezoeken [GroupDocs Licensing](https://purchase.groupdocs.com/temporary-license/).  
 - **Purchase:** Overweeg een licentie aan te schaffen voor langdurig gebruik.
 
-#### Basisinitialisatie en -configuratie
-
-De `Metadata`‑klasse is de entry‑point voor het lezen van elk ondersteund archief. Ze omvat bestands‑systeemtoegang, decryptie en format‑parsing.
+## Basisinitialisatie en configuratie
+De `Metadata`‑klasse is het toegangspunt voor het lezen van elk ondersteund archief. Het omvat bestands‑systeemtoegang, decryptie en format‑parsing.
 
 ```java
 import com.groupdocs.metadata.Metadata;
@@ -148,9 +149,8 @@ public class MetadataExtractor {
 }
 ```
 
-### Extractie van archief‑commentaren en aantal items
-
-Laten we nu het commentaar ophalen en het aantal items binnen een ZIP‑bestand tellen:
+## Extractie van archiefcommentaren en aantal items
+De `getRootPackageGeneric()`‑methode retourneert het generieke root‑package dat het archief vertegenwoordigt, waardoor toegang tot de metadata mogelijk is. `getComment()` haalt de commentaar‑string van het archief op, en `getTotalEntries()` geeft het totale aantal items in het archief terug.
 
 ```java
 import com.groupdocs.metadata.core.ZipRootPackage;
@@ -188,16 +188,14 @@ public class MetadataExtractor {
 
 #### Belangrijke punten
 - `getRootPackageGeneric()` haalt het root‑package van het ZIP‑archief op, essentieel voor toegang tot metadata.  
-- `getComment()` haalt eventuele commentaren op die aan het ZIP‑bestand zijn gekoppeld – een handige functie voor archieven die context of notities nodig hebben.  
-- `getTotalEntries()` geeft een telling van alle bestanden in het archief, nuttig om de inhouds‑omvang te begrijpen.
+- `getComment()` haalt eventuele commentaren op die aan het ZIP‑bestand zijn gekoppeld — een handige functie voor archieven die context of notities nodig hebben.  
+- `getTotalEntries()` geeft een telling van alle bestanden in het archief, nuttig om de inhoudsreikwijdte te begrijpen.
 
-### Itereren door bestanden
+## Itereren door bestanden
+De `printFileInfo`‑helpermethode (hierboven getoond) print gedetailleerde informatie voor elk item. Het laat zien hoe je door elk bestand in het archief kunt lopen en eigenschappen kunt extraheren zoals naam, gecomprimeerde grootte, compressiemethode, vlaggen en tijdstempels.
 
-De `printFileInfo`‑helpermethode (hierboven getoond) print gedetailleerde informatie voor elk item. Ze toont hoe je door elk bestand in het archief kunt lopen en eigenschappen zoals naam, gecomprimeerde grootte, compressiemethode, flags en tijdstempels kunt extraheren.
-
-### Lezen van wachtwoord‑beveiligde zip‑archieven
-
-Als je **wachtwoord‑beveiligde zip**‑bestanden moet lezen, geef dan simpelweg het wachtwoord op bij het construeren van het `Metadata`‑object:
+## Hoe wachtwoord‑beveiligde zip‑archieven lezen met GroupDocs.Metadata?
+Om een wachtwoord‑beveiligde ZIP te openen, geef je het wachtwoord door aan de `Metadata`‑constructor (bijv. `new Metadata(filePath, password)`). De bibliotheek zal het archief on‑the‑fly decrypten, waarna je dezelfde commentaar‑extractielogica kunt hergebruiken zonder extra code‑aanpassingen.
 
 ```java
 String password = "yourPassword";
@@ -206,60 +204,54 @@ try (Metadata metadata = new Metadata(inputZip, password)) {
 }
 ```
 
-GroupDocs.Metadata zal het archief on‑the‑fly ontsleutelen, waardoor je dezelfde commentaar‑extractielogica kunt toepassen zonder extra code.
-
 ## Praktische toepassingen
-
-Hier zijn enkele real‑world scenario’s waarin het extraheren van zip‑metadata java uitblinkt:
-
-1. **Geautomatiseerde archiveringssystemen** – Gebruik metadata om archieven automatisch te categoriseren en te taggen zonder handmatige inspectie.  
-2. **Back‑up verificatie** – Programmeermatig de inhoud van backup‑ZIP‑bestanden lijst en verifieer, zodat volledigheid vóór retentie wordt gegarandeerd.  
-3. **Content‑managementplatforms** – Toon dynamisch archiefdetails (commentaren, aantal items) aan eindgebruikers, waardoor transparantie en vertrouwen toenemen.
+Hier zijn enkele praktijkvoorbeelden waarbij het extraheren van zip metadata java uitblinkt:
+1. **Automated archiving systems** – Gebruik metadata om archieven automatisch te categoriseren en te taggen zonder handmatige inspectie.  
+2. **Backup verification** – Programmeer een lijst en verifieer de inhoud van backup‑ZIP‑bestanden, zodat volledigheid vóór retentie wordt gegarandeerd.  
+3. **Content‑management platforms** – Toon dynamisch archiefdetails (commentaren, aantal items) aan eindgebruikers, waardoor transparantie en vertrouwen verbeteren.
 
 ## Prestatie‑overwegingen
-
-Bij het extraheren van metadata uit veel of grote ZIP‑bestanden, houd je deze tips in gedachten:
-
-- **Efficiënt geheugen‑gebruik** – Maak objecten direct vrij; het try‑with‑resources‑blok helpt hier al bij.  
-- **Batch‑verwerking** – Verwerk archieven in groepen om geheugenbelasting te beperken.  
-- **Threading** – Maak gebruik van Java’s `ExecutorService` om extractie over meerdere archieven te paralleliseren, wat tot een 3× snelheidswinst kan leiden op multi‑core machines.
+Bij het extraheren van metadata uit veel of grote ZIP‑bestanden, houd deze tips in gedachten:
+- **Efficient memory use** – Maak objecten snel vrij; het try‑with‑resources‑blok helpt al.  
+- **Batch processing** – Verwerk archieven in groepen om geheugenbelasting te beperken.  
+- **Threading** – Maak gebruik van Java’s `ExecutorService` om extractie over meerdere archieven te paralleliseren, waardoor je tot een 3× snelheidswinst behaalt op multi‑core machines.
 
 ## Veelvoorkomende problemen en oplossingen
-- **Leeg commentaar geretourneerd** – Zorg ervoor dat het ZIP‑bestand daadwerkelijk een commentaar bevat; sommige tools laten dit standaard weg.  
-- **Niet‑ondersteunde codering** – Het voorbeeld gebruikt `cp866`; pas de charset aan om overeen te komen met de codering van je archief (bijv. UTF‑8).  
-- **Grote archieven veroorzaken OutOfMemoryError** – Verhoog de JVM‑heap‑grootte of verwerk bestanden in streaming‑modus.  
-- **Wachtwoord‑beveiligde ZIP mislukt** – Controleer of het opgegeven wachtwoord correct is en of het archief een ondersteunde encryptiemethode gebruikt.
+- **Empty comment returned** – Zorg ervoor dat de ZIP daadwerkelijk een commentaar bevat; sommige tools laten dit standaard weg.  
+- **Unsupported encoding** – Het voorbeeld gebruikt `cp866`; pas de charset aan om overeen te komen met de codering van je archief (bijv. UTF‑8).  
+- **Large archives cause OutOfMemoryError** – Verhoog de JVM‑heap‑grootte of verwerk bestanden in streaming‑modus.  
+- **Password‑protected ZIP fails** – Controleer of het opgegeven wachtwoord correct is en of het archief een ondersteunde encryptiemethode gebruikt.
 
 ## FAQ‑sectie
 
-**Q: Wat is het primaire doel van het extraheren van ZIP‑metadata?**  
+**Q: What is the primary purpose of extracting ZIP metadata?**  
 A: Het extraheren van ZIP‑metadata automatiseert het beheer en de organisatie van bestandsarchieven zonder handmatige inspectie, waardoor tijd wordt bespaard en fouten worden verminderd.
 
-**Q: Kan ik metadata van andere archiefformaten extraheren met GroupDocs.Metadata?**  
-A: Ja, de bibliotheek ondersteunt ook RAR, 7z, TAR en GZIP, waardoor je een uniforme API hebt voor diverse compressietypen.
+**Q: Can I extract metadata from other archive formats using GroupDocs.Metadata?**  
+A: Ja, de bibliotheek ondersteunt ook RAR, 7z, TAR en GZIP, waardoor je een uniforme API krijgt voor diverse compressietypen.
 
-**Q: Hoe verwerk ik grote ZIP‑bestanden efficiënt met GroupDocs.Metadata?**  
+**Q: How do I handle large ZIP files efficiently with GroupDocs.Metadata?**  
 A: Verwerk bestanden in batches, vergroot de JVM‑heap indien nodig, en gebruik `ExecutorService` om extracties in parallelle threads uit te voeren.
 
 ## Veelgestelde vragen
 
-**Q: Heb ik een commerciële licentie nodig om deze code in productie te draaien?**  
+**Q: Do I need a commercial license to run this code in production?**  
 A: Ja, een geldige GroupDocs.Metadata‑licentie is vereist voor productie‑implementaties. Een gratis proefversie is beschikbaar voor evaluatie.
 
-**Q: Is het mogelijk om wachtwoord‑beveiligde ZIP‑archieven te lezen?**  
+**Q: Is it possible to read password‑protected ZIP archives?**  
 A: GroupDocs.Metadata kan wachtwoord‑beveiligde archieven openen wanneer je het juiste wachtwoord via de API opgeeft.
 
-**Q: Welke Java‑versies worden ondersteund?**  
+**Q: Which Java versions are supported?**  
 A: De bibliotheek werkt met Java 8 en nieuwere versies, inclusief Java 11, 17 en latere releases.
 
-**Q: Kan ik alleen specifieke bestands‑items extraheren in plaats van alle bestanden te itereren?**  
-A: Ja – je kunt de collectie die wordt geretourneerd door `getFiles()` filteren op bestandsnaam, extensie of aangepaste predicaten.
+**Q: Can I extract only specific file entries instead of iterating all files?**  
+A: Ja — je kunt de collectie die door `getFiles()` wordt geretourneerd filteren op bestandsnaam, extensie of aangepaste predicaten.
 
 ---
 
-**Last Updated:** 2026-10-01  
-**Tested With:** GroupDocs.Metadata 24.12 for Java  
-**Author:** GroupDocs
+**Laatst bijgewerkt:** 2026-12-11  
+**Getest met:** GroupDocs.Metadata 24.12 for Java  
+**Auteur:** GroupDocs
 
 ## Gerelateerde tutorials
 

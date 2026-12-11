@@ -1,23 +1,27 @@
 ---
-date: '2026-10-01'
+date: '2026-12-11'
 description: Ismerje meg, hogyan lehet kinyerni a zip metaadatokat Java-ban, és olvasni
-  a jelszóval védett ZIP archívumokat a GroupDocs.Metadata for Java segítségével.
-  Ez az útmutató lépésről‑lépésre mutatja be a megjegyzések és egyéb archívum metaadatok
-  kinyerését.
+  a jelszóval védett ZIP archívumokat a GroupDocs.Metadata for Java használatával.
+  Ez a lépésről‑lépésre útmutató bemutatja, hogyan lehet kiolvasni a megjegyzéseket,
+  megszámolni a bejegyzéseket, és hatékonyan kezelni a nagy vagy titkosított archívumokat.
+images:
+- /java/archive-formats/extract-zip-metadata-groupdocs-java-guide/og-image.png
 keywords:
 - extract zip metadata java
-- GroupDocs.Metadata for Java
-- digital archive management
-lastmod: '2026-10-01'
-og_description: Zip metaadatok kinyerése Java-ban a GroupDocs.Metadata használatával.
-  Kövesse ezt a lépésről‑lépésre szóló Java oktatót a ZIP megjegyzések olvasásához,
-  a jelszóval védett archívumok kezeléséhez és a nagy fájlok hatékony feldolgozásához.
+- read password protected zip
+- GroupDocs.Metadata Java
+- archive metadata extraction
+lastmod: '2026-12-11'
+og_description: Zip metaadatok kinyerése Java-val a GroupDocs.Metadata segítségével.
+  Ez az útmutató elmagyarázza, hogyan lehet olvasni a ZIP megjegyzéseket, megszámolni
+  a bejegyzéseket, és jelszóval védett archívumokat megnyitni Java-ban, valamint teljesítmény
+  tippeket ad nagy fájlokhoz.
 og_image_alt: Screenshot of Java code extracting ZIP metadata with GroupDocs.Metadata
-og_title: Zip metaadatok kinyerése Java-ban a GroupDocs.Metadata segítségével – gyors
+og_title: Zip metaadatok kinyerése Java-val a GroupDocs.Metadata segítségével – átfogó
   útmutató
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-01'
+  dateModified: '2026-12-11'
   description: Learn how to extract zip metadata java and read password‑protected
     ZIP archives using GroupDocs.Metadata for Java. This guide shows step‑by‑step
     extraction of comments and other archive metadata.
@@ -62,46 +66,48 @@ tags:
 - zip metadata
 - GroupDocs.Metadata
 - Java archive processing
-title: Hogyan nyerhet ki zip metaadatokat Java-ban a GroupDocs.Metadata segítségével
+- read password protected zip
+- extract zip metadata java
+title: Hogyan lehet kinyerni a zip metaadatokat Java-val a GroupDocs.Metadata segítségével
 type: docs
 url: /hu/java/archive-formats/extract-zip-metadata-groupdocs-java-guide/
 weight: 1
 ---
 
-# Hogyan lehet zip metaadatokat kinyerni Java-val a GroupDocs.Metadata segítségével
-
-Ebben az átfogó útmutatóban megtanulja, hogyan **extract zip metadata java**, és hogyan olvassa a jelszóval védett ZIP archívumokat a GroupDocs.Metadata használatával. A végére képes lesz lekérni az opcionális megjegyzés karakterláncot, megszámolni a bejegyzéseket, és megvizsgálni a fájlszintű tulajdonságokat – mindezt anélkül, hogy manuálisan megnyitná az archívumot. Ez a képesség elengedhetetlen az automatizált archiválási rendszerek, a biztonsági mentés ellenőrző folyamatok és a tartalomkezelő platformok számára, amelyek programozottan kell, hogy megjelenítsék az archívum részleteit.
+# Hogyan nyerjünk ki zip metaadatokat Java-val a GroupDocs.Metadata segítségével
 
 ## Gyors válaszok
-- **Mi jelent a “extract zip metadata java”?** Ez azt jelenti, hogy a ZIP archívumban tárolt megjegyzés mezőt és egyéb leíró információkat Java kóddal nyerjük ki.  
+- **Mi jelenti a “extract zip metadata java” kifejezést?** Azt jelenti, hogy a ZIP archívumban tárolt megjegyzés mezőt és egyéb leíró információkat Java kóddal lekérdezzük.  
 - **Melyik könyvtár a legjobb ehhez a feladathoz?** A GroupDocs.Metadata for Java egy tömör, magas szintű API-t kínál, amely elrejti a ZIP formátum részleteit.  
-- **Szükségem van licencre?** Elérhető egy ingyenes próba, de a termelésben való használathoz állandó licenc szükséges.  
-- **Feldolgozhatok nagy ZIP fájlokat?** Igen – feldolgozhatók kötegelt módon, és a Java `ExecutorService`-t használhatja párhuzamos kinyeréshez.  
-- **Ez a megközelítés szálbiztos?** A könyvtár szálbiztos, amíg minden szál a saját `Metadata` példányával dolgozik.
+- **Szükségem van licencre?** Elérhető egy ingyenes próba, de a termelési környezethez állandó licenc szükséges.  
+- **Feldolgozhatok nagy ZIP fájlokat?** Igen – batch‑ekben dolgozhatja fel őket, és használhatja a Java `ExecutorService`‑t a párhuzamos kinyeréshez.  
+- **Ez a megközelítés szálbiztos?** A könyvtár szálbiztos, amíg minden szál a saját `Metadata` példányával dolgozik.  
 
-## Hogyan nyerjünk ki zip megjegyzéseket a GroupDocs.Metadata segítségével
+## Hogyan nyerjünk ki zip metaadatokat Java-val?
 
-`Metadata` az a belépő osztály, amely az archívum információinak olvasására szolgál. A `getRootPackageGeneric()` visszaadja az archívumot képviselő általános gyökércsomagot.
+Töltsük be a ZIP fájlt egy `Metadata` objektummal, és hívjuk meg a `getRootPackageGeneric().getComment()` metódust a megjegyzés karakterlánc lekéréséhez, majd használjuk a `getTotalEntries()`‑t a bejegyzések számának meghatározásához. Ez a kétlépéses minta mind a normál, mind a jelszóval védett archívumokra működik, kiküszöbölve az alacsony szintű stream kezelés szükségességét.
 
-Töltsük be a ZIP archívumot, és olvassuk el a megjegyzését mindössze két sor kóddal. Ez a közvetlen válasz bekezdés azonnal kielégíti a kérdést: létrehoz egy `Metadata` objektumot, amely a ZIP fájlra mutat, majd meghívja a `getRootPackageGeneric().getComment()` metódust a megjegyzés karakterlánc lekéréséhez. Ugyanez a `Metadata` példány a `getTotalEntries()` metódussal gyorsan megadja a bejegyzések számát. Ez a megközelítés elkerüli az alacsony szintű stream kezelését, és mind a normál, mind a jelszóval védett archívumok esetén működik.
+### Mi a `Metadata` osztály?
 
-### Miért használjuk a GroupDocs.Metadata-et Java-hoz?
+`Metadata` a fő belépési osztály az archívum információk olvasásához a GroupDocs.Metadata‑ben. Magába foglalja a fájlrendszer hozzáférést, a dekódolást és a formátum elemzést, lehetővé téve, hogy egy egységes API‑val dolgozzon bármely támogatott archívumtípussal.
 
-A GroupDocs.Metadata támogat **5 major archive formats** (ZIP, RAR, 7z, TAR, GZIP) és **up to 10 000 entries** képes feldolgozni anélkül, hogy a teljes fájlt a memóriába töltené. A beépített hibakezelés csökkenti az egyedi try‑catch logika szükségességét, és az API a Java 8‑tól 17‑ig működik, biztosítva a széles kompatibilitást a modern projektekben.
+### Miért használjuk a GroupDocs.Metadata‑t Java‑hoz?
 
-### Előfeltételek
+A GroupDocs.Metadata **5 fő archívumformátumot** támogat (ZIP, RAR, 7z, TAR, GZIP), és **akár 10 000 bejegyzés** feldolgozására képes anélkül, hogy a teljes fájlt a memóriába töltené. A beépített hibakezelés csökkenti az egyedi try‑catch logika szükségességét, és az API a Java 8‑tól 17‑ig működik, biztosítva a széles kompatibilitást a modern projektekben.
+
+## Előfeltételek
 - Java Development Kit (JDK) 8 vagy újabb telepítve.  
 - Egy IDE, például IntelliJ IDEA, Eclipse vagy NetBeans.  
-- Alapvető Java ismeretek (osztályok, try‑with‑resources, stream-ek).  
-- GroupDocs.Metadata könyvtár hozzáadva Maven‑en keresztül vagy manuális JAR‑ként.
+- Alap Java ismeretek (osztályok, try‑with‑resources, stream‑ek).  
+- GroupDocs.Metadata könyvtár hozzáadva Maven‑en keresztül vagy manuális JAR‑ként.  
 
-### Szükséges könyvtárak
+## Szükséges könyvtárak
 
-Tartalmazza a GroupDocs.Metadata könyvtárat. Hozzáadhatja Maven‑en keresztül a függőségkezeléshez, vagy letöltheti közvetlenül a GroupDocs weboldaláról.
+Tegye bele a GroupDocs.Metadata könyvtárat. Hozzáadhatja Maven‑en keresztül a függőségkezeléshez, vagy letöltheti közvetlenül a GroupDocs weboldaláról.
 
-#### Maven beállítás
+### Maven beállítás
 
-Adja hozzá a GroupDocs tárolót és a metaadat függőséget a `pom.xml` fájlhoz:
+Add the GroupDocs repository and the metadata dependency to your `pom.xml` file:
 
 ```xml
 <repositories>
@@ -121,18 +127,18 @@ Adja hozzá a GroupDocs tárolót és a metaadat függőséget a `pom.xml` fájl
 </dependencies>
 ```
 
-#### Közvetlen letöltés
+### Közvetlen letöltés
 
-Alternatív megoldásként töltse le a legújabb GroupDocs.Metadata for Java verziót a [GroupDocs.Metadata Java download page](https://releases.groupdocs.com/metadata/java/) oldalról. Adja hozzá a letöltött JAR fájlt a projekt build útvonalához.
+Alternatívaként töltse le a GroupDocs.Metadata for Java legújabb verzióját a [GroupDocs.Metadata Java letöltési oldalról](https://releases.groupdocs.com/metadata/java/). Adja hozzá a letöltött JAR fájlt a projekt build útvonalához.
 
-#### Licenc beszerzési lépések
-- **Free trial:** Kezdje egy ingyenes próba verzióval, amely a GroupDocs weboldalán érhető el.  
-- **Temporary license:** Szerezzen ideiglenes licencet a teljes hozzáféréshez a [GroupDocs Licensing](https://purchase.groupdocs.com/temporary-license/) oldalon.  
-- **Purchase:** Fontolja meg egy licenc megvásárlását hosszú távú használatra.
+### Licenc beszerzési lépések
+- **Ingyenes próba:** Kezdje a GroupDocs weboldalán elérhető ingyenes próbaverzióval.  
+- **Ideiglenes licenc:** Szerezzen ideiglenes licencet a teljes hozzáféréshez a [GroupDocs Licensing](https://purchase.groupdocs.com/temporary-license/) oldalon.  
+- **Vásárlás:** Fontolja meg egy licenc megvásárlását hosszú távú használatra.
 
-#### Alap inicializálás és beállítás
+## Alap inicializálás és beállítás
 
-A `Metadata` osztály a belépő pont bármely támogatott archívum olvasásához. Magába foglalja a fájlrendszer hozzáférést, a dekódolást és a formátum elemzést.
+The `Metadata` class is the entry point for reading any supported archive. It encapsulates file‑system access, decryption, and format parsing.
 
 ```java
 import com.groupdocs.metadata.Metadata;
@@ -150,9 +156,9 @@ public class MetadataExtractor {
 }
 ```
 
-### Archívum megjegyzések és bejegyzések számának kinyerése
+## Archívum megjegyzések és bejegyzések számának kinyerése
 
-Most szerezze meg a megjegyzést és számolja meg a bejegyzéseket egy ZIP fájlban:
+The `getRootPackageGeneric()` method returns the generic root package representing the archive, allowing access to its metadata. `getComment()` retrieves the archive's comment string, and `getTotalEntries()` returns the total number of entries in the archive.
 
 ```java
 import com.groupdocs.metadata.core.ZipRootPackage;
@@ -188,18 +194,18 @@ public class MetadataExtractor {
 }
 ```
 
-#### Kulcsfontosságú pontok
-- `getRootPackageGeneric()` visszaadja a ZIP archívum gyökércsomagját, ami elengedhetetlen a metaadatok eléréséhez.  
-- `getComment()` lekéri a ZIP fájlhoz tartozó megjegyzéseket – hasznos funkció azokhoz az archívumokhoz, amelyek kontextust vagy megjegyzéseket igényelnek.  
-- `getTotalEntries()` megadja az archívumban lévő összes fájl számát, ami segít megérteni a tartalom méretét.
+#### Kulcspontok
+- `getRootPackageGeneric()` lekéri a ZIP archívum gyökércsomagját, ami elengedhetetlen a metaadatok eléréséhez.  
+- `getComment()` visszaadja a ZIP fájlhoz kapcsolódó megjegyzéseket – hasznos funkció azokhoz az archívumokhoz, amelyek kontextust vagy jegyzetet igényelnek.  
+- `getTotalEntries()` a archívum összes fájljának számát adja meg, ami hasznos a tartalom átfogó megértéséhez.  
 
-### Fájlok bejárása
+## Fájlok bejárása
 
-A `printFileInfo` segédmetódus (a fenti példában) részletes információkat nyomtat minden bejegyzésről. Bemutatja, hogyan lehet végigjárni az archívum minden fájlját, és kinyerni olyan tulajdonságokat, mint a név, a tömörített méret, a tömörítési módszer, a jelzők és az időbélyegek.
+A `printFileInfo` segédmetódus (fent látható) részletes információkat nyomtat minden bejegyzésről. Bemutatja, hogyan járhatja be az archívum minden fájlját, és nyerheti ki a tulajdonságokat, mint a név, tömörített méret, tömörítési mód, flag‑ek és időbélyegek.
 
-### Jelszóval védett zip archívumok olvasása
+## Hogyan olvassunk jelszóval védett zip archívumokat a GroupDocs.Metadata segítségével?
 
-Ha **read password‑protected zip** fájlokra van szüksége, egyszerűen adja meg a jelszót a `Metadata` objektum létrehozásakor:
+To open a password‑protected ZIP, pass the password to the `Metadata` constructor (e.g., `new Metadata(filePath, password)`). The library will decrypt the archive on‑the‑fly, after which you can reuse the same comment‑extraction logic without any additional code changes.
 
 ```java
 String password = "yourPassword";
@@ -208,63 +214,61 @@ try (Metadata metadata = new Metadata(inputZip, password)) {
 }
 ```
 
-A GroupDocs.Metadata a futás közben dekódolja az archívumot, lehetővé téve, hogy ugyanazt a megjegyzés‑kinyerési logikát alkalmazza további kód nélkül.
-
 ## Gyakorlati alkalmazások
 
-Íme néhány valós példája annak, amikor a zip metaadatok Java‑val történő kinyerése kiemelkedő:
+Íme néhány valós példája annak, amikor a zip metaadatok Java‑val történő kinyerése kiemelkedik:
 
-1. **Automated archiving systems** – Használja a metaadatokat az archívumok automatikus kategorizálásához és címkézéséhez manuális ellenőrzés nélkül.  
-2. **Backup verification** – Programozottan listázza és ellenőrizze a biztonsági mentés ZIP‑jeinek tartalmát, biztosítva a teljességet a megőrzés előtt.  
-3. **Content‑management platforms** – Dinamikusan jelenítse meg az archívum részleteit (megjegyzések, bejegyzésszám) a végfelhasználók számára, növelve az átláthatóságot és a bizalmat.
+1. **Automatizált archiválási rendszerek** – Használja a metaadatokat az archívumok automatikus kategorizálásához és címkézéséhez manuális ellenőrzés nélkül.  
+2. **Biztonsági mentés ellenőrzése** – Programozottan listázza és ellenőrzi a backup ZIP‑ek tartalmát, biztosítva a teljességet a megőrzés előtt.  
+3. **Tartalomkezelő platformok** – Dinamikusan jelenítse meg az archívum részleteit (megjegyzések, bejegyzésszám) a végfelhasználók számára, növelve az átláthatóságot és a bizalmat.  
 
 ## Teljesítmény szempontok
 
-Amikor sok vagy nagy ZIP fájlból nyer metaadatokat, vegye figyelembe a következő tippeket:
+Amikor sok vagy nagy ZIP fájlból nyer metaadatokat, tartsa szem előtt ezeket a tippeket:
 
-- **Efficient memory use** – Engedje el az objektumokat időben; a try‑with‑resources blokk már segít ebben.  
-- **Batch processing** – Feldolgozza az archívumokat csoportokban a memória nyomás csökkentése érdekében.  
-- **Threading** – Használja a Java `ExecutorService`‑t a kinyerés párhuzamosításához több archívumon, akár 3× gyorsulást érve el többmagos gépeken.
+- **Hatékony memóriahasználat** – Engedje el a objektumokat időben; a try‑with‑resources blokk már segít.  
+- **Batch feldolgozás** – Csoportokban dolgozza fel az archívumokat a memória terhelés csökkentése érdekében.  
+- **Szálkezelés** – Használja a Java `ExecutorService`‑t a kinyerés párhuzamosításához több archívumon, akár 3‑szoros gyorsulást elérve többmagos gépeken.  
 
 ## Gyakori problémák és megoldások
-- **Empty comment returned** – Győződjön meg róla, hogy a ZIP valóban tartalmaz megjegyzést; egyes eszközök alapértelmezés szerint elhagyják azt.  
-- **Unsupported encoding** – A példa a `cp866` kódolást használja; állítsa be a karakterkészletet a saját archívuma kódolásának megfelelően (pl. UTF‑8).  
-- **Large archives cause OutOfMemoryError** – Növelje a JVM heap méretét, vagy dolgozzon a fájlokkal streaming módban.  
-- **Password‑protected ZIP fails** – Ellenőrizze, hogy a megadott jelszó helyes, és hogy az archívum támogatott titkosítási módszert használ.
+- **Üres megjegyzés visszakapva** – Győződjön meg róla, hogy a ZIP ténylegesen tartalmaz megjegyzést; egyes eszközök alapértelmezés szerint elhagyják.  
+- **Nem támogatott kódolás** – A példa `cp866`‑ot használ; állítsa be a karakterkészletet, hogy megfeleljen az archívum kódolásának (pl. UTF‑8).  
+- **Nagy archívumok OutOfMemoryError‑t okoznak** – Növelje a JVM heap méretét vagy dolgozza fel a fájlokat streaming módban.  
+- **Jelszóval védett ZIP hibát jelez** – Ellenőrizze, hogy a megadott jelszó helyes, és az archívum támogatott titkosítási módszert használ.  
 
-## GYIK szakasz
+## GyIK szekció
 
-**Q: Mi a ZIP metaadatok kinyerésének fő célja?**  
-A: A ZIP metaadatok kinyerése automatizálja a fájlarchívumok kezelését és szervezését manuális ellenőrzés nélkül, időt takarít meg és csökkenti a hibákat.
+**K: Mi a ZIP metaadatok kinyerésének fő célja?**  
+V: A ZIP metaadatok kinyerése automatizálja a fájlarchívumok kezelését és szervezését manuális ellenőrzés nélkül, időt takarít meg és csökkenti a hibákat.
 
-**Q: Kinyerhetek metaadatokat más archívumformátumokból a GroupDocs.Metadata segítségével?**  
-A: Igen, a könyvtár támogatja a RAR, 7z, TAR és GZIP formátumokat is, egységes API-t biztosítva a különböző tömörítési típusokhoz.
+**K: Kinyerhetek metaadatokat más archívumformátumokból a GroupDocs.Metadata segítségével?**  
+V: Igen, a könyvtár támogatja a RAR, 7z, TAR és GZIP formátumokat is, egy egységes API‑t biztosítva a különböző tömörítési típusokhoz.
 
-**Q: Hogyan kezeljem hatékonyan a nagy ZIP fájlokat a GroupDocs.Metadata segítségével?**  
-A: Feldolgozza a fájlokat kötegekben, növelje a JVM heap méretét ha szükséges, és használja az `ExecutorService`‑t a kinyerés párhuzamos szálakban történő futtatásához.
+**K: Hogyan kezeljem hatékonyan a nagy ZIP fájlokat a GroupDocs.Metadata‑val?**  
+V: Fájlokat batch‑ekben dolgozza fel, növelje a JVM heap méretét ha szükséges, és használja az `ExecutorService`‑t a kinyerés párhuzamos szálakban való futtatásához.
 
 ## Gyakran ismételt kérdések
 
-**Q: Szükségem van kereskedelmi licencre a kód termelésben való futtatásához?**  
-A: Igen, egy érvényes GroupDocs.Metadata licenc szükséges a termelésben való telepítéshez. Egy ingyenes próba elérhető értékeléshez.
+**K: Szükségem van kereskedelmi licencre a kód termelésben való futtatásához?**  
+V: Igen, egy érvényes GroupDocs.Metadata licenc szükséges a termelési környezethez. Ingyenes próba elérhető értékeléshez.
 
-**Q: Lehet jelszóval védett ZIP archívumokat olvasni?**  
-A: A GroupDocs.Metadata képes megnyitni jelszóval védett archívumokat, ha a megfelelő jelszót adja meg az API-n keresztül.
+**K: Lehetséges jelszóval védett ZIP archívumokat olvasni?**  
+V: A GroupDocs.Metadata meg tudja nyitni a jelszóval védett archívumokat, ha a megfelelő jelszót adja meg az API‑n keresztül.
 
-**Q: Mely Java verziók támogatottak?**  
-A: A könyvtár Java 8 és újabb verziókkal működik, beleértve a Java 11, 17 és későbbi kiadásokat.
+**K: Mely Java verziók támogatottak?**  
+V: A könyvtár a Java 8 és újabb verziókkal működik, beleértve a Java 11, 17 és későbbi kiadásokat.
 
-**Q: Kinyerhetek csak meghatározott fájlbejegyzéseket a teljes fájllistázás helyett?**  
-A: Igen – szűrheti a `getFiles()` által visszaadott gyűjteményt fájlnév, kiterjesztés vagy egyedi predikátum alapján.
+**K: Kinyerhetek csak meghatározott fájlbejegyzéseket a teljes fájlok bejárása helyett?**  
+V: Igen – szűrheti a `getFiles()` által visszaadott gyűjteményt fájlnév, kiterjesztés vagy egyedi predikátumok alapján.
 
 ---
 
-**Legutóbb frissítve:** 2026-10-01  
-**Tesztelve ezzel:** GroupDocs.Metadata 24.12 for Java  
-**Szerző:** GroupDocs
+**Last Updated:** 2026-12-11  
+**Tested With:** GroupDocs.Metadata 24.12 for Java  
+**Author:** GroupDocs
 
 ## Kapcsolódó oktatóanyagok
 
-- [Felhasználói megjegyzések eltávolítása Zip archívumokból Groupdocs Metadata Java](/metadata/java/archive-formats/remove-user-comments-zip-archives-groupdocs-metadata-java/)
-- [Zip archívum megjegyzéseinek frissítése Groupdocs Metadata Java](/metadata/java/archive-formats/update-zip-archive-comments-groupdocs-metadata-java/)
+- [Felhasználói megjegyzések eltávolítása ZIP archívumokból Groupdocs Metadata Java](/metadata/java/archive-formats/remove-user-comments-zip-archives-groupdocs-metadata-java/)
+- [ZIP archívum megjegyzéseinek frissítése Groupdocs Metadata Java](/metadata/java/archive-formats/update-zip-archive-comments-groupdocs-metadata-java/)
 - [Tar metaadatok kinyerése Groupdocs Java útmutató](/metadata/java/archive-formats/extract-tar-metadata-groupdocs-java-guide/)

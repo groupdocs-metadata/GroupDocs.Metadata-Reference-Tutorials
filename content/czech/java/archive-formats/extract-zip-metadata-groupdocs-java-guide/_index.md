@@ -1,21 +1,25 @@
 ---
-date: '2026-10-01'
-description: Naučte se, jak extrahovat metadata zip v Javě a číst chráněné heslem
-  ZIP archivy pomocí GroupDocs.Metadata pro Javu. Tento průvodce ukazuje krok za krokem
-  extrakci komentářů a dalších metadat archivu.
+date: '2026-12-11'
+description: Naučte se, jak extrahovat zip metadata java a číst password‑protected
+  ZIP archives pomocí GroupDocs.Metadata pro Java. Tento krok‑za‑krokem průvodce vám
+  ukáže, jak pull comments, count entries a efektivně zpracovávat large nebo encrypted
+  archives.
+images:
+- /java/archive-formats/extract-zip-metadata-groupdocs-java-guide/og-image.png
 keywords:
 - extract zip metadata java
-- GroupDocs.Metadata for Java
-- digital archive management
-lastmod: '2026-10-01'
-og_description: Extrahujte metadata zip v Javě pomocí GroupDocs.Metadata. Postupujte
-  podle tohoto krok za krokem tutoriálu v Javě, abyste četli komentáře ZIP, zpracovávali
-  chráněné heslem archivy a efektivně pracovali s velkými soubory.
+- read password protected zip
+- GroupDocs.Metadata Java
+- archive metadata extraction
+lastmod: '2026-12-11'
+og_description: Extrahovat zip metadata java s GroupDocs.Metadata. Tento tutoriál
+  vysvětluje, jak číst ZIP comments, count entries a otevřít password‑protected archives
+  v Javě, plus performance tips pro large files.
 og_image_alt: Screenshot of Java code extracting ZIP metadata with GroupDocs.Metadata
-og_title: Extrahování metadata zip v Javě pomocí GroupDocs.Metadata – rychlý průvodce
+og_title: Extrahovat zip metadata java s GroupDocs.Metadata – komplexní průvodce
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-01'
+  dateModified: '2026-12-11'
   description: Learn how to extract zip metadata java and read password‑protected
     ZIP archives using GroupDocs.Metadata for Java. This guide shows step‑by‑step
     extraction of comments and other archive metadata.
@@ -60,46 +64,50 @@ tags:
 - zip metadata
 - GroupDocs.Metadata
 - Java archive processing
-title: Jak extrahovat metadata zip v Javě pomocí GroupDocs.Metadata
+- read password protected zip
+- extract zip metadata java
+title: Jak extrahovat zip metadata java s GroupDocs.Metadata
 type: docs
 url: /cs/java/archive-formats/extract-zip-metadata-groupdocs-java-guide/
 weight: 1
 ---
 
-# Jak extrahovat metadata ZIP v Javě pomocí GroupDocs.Metadata
+# Jak extrahovat zip metadata java s GroupDocs.Metadata
 
-V tomto komplexním tutoriálu se naučíte, jak **extrahovat metadata ZIP v Javě** a číst zip archivy chráněné heslem pomocí GroupDocs.Metadata. Na konci budete schopni získat volitelný řetězec komentáře, spočítat položky a prozkoumat vlastnosti na úrovni souboru – vše bez ručního otevírání archivu. Tato schopnost je nezbytná pro automatizované archivní systémy, pipeline pro ověřování záloh a platformy pro správu obsahu, které potřebují programově získávat podrobnosti o archivech.
+V tomto komplexním tutoriálu se naučíte, jak **extract zip metadata java** a číst archiv ZIP chráněný heslem pomocí GroupDocs.Metadata. Na konci budete schopni získat volitelný řetězec komentáře, spočítat položky a prozkoumat vlastnosti na úrovni souboru — vše bez ručního otevírání archivu. Tato schopnost je nezbytná pro automatizované archivní systémy, pipeline pro ověřování záloh a platformy pro správu obsahu, které potřebují programově zobrazovat podrobnosti o archivu.
 
 ## Rychlé odpovědi
-- **Co znamená “extract zip metadata java”?** Znamená to získání pole komentáře a dalších popisných informací uložených uvnitř ZIP archivu pomocí Java kódu.  
-- **Která knihovna je pro tento úkol nejlepší?** GroupDocs.Metadata pro Java nabízí stručné, vysoce úrovňové API, které abstrahuje detaily formátu ZIP.  
-- **Potřebuji licenci?** K dispozici je bezplatná zkušební verze, ale pro produkční nasazení je vyžadována trvalá licence.  
-- **Mohu zpracovávat velké ZIP soubory?** Ano – zpracovávejte je po dávkách a použijte Java `ExecutorService` pro paralelní extrakci.  
-- **Je tento přístup thread‑safe?** Knihovna je thread‑safe, pokud každý vláken pracuje se svou vlastní instancí `Metadata`.
+- **Co znamená „extract zip metadata java“?** Znamená to získání pole komentáře a dalších popisných informací uložených uvnitř archivu ZIP pomocí Java kódu.  
+- **Která knihovna je pro tento úkol nejlepší?** GroupDocs.Metadata pro Javu nabízí stručné, vysoce‑úrovňové API, které abstrahuje podrobnosti formátu ZIP.  
+- **Potřebuji licenci?** K dispozici je bezplatná zkušební verze, ale pro nasazení do produkce je vyžadována trvalá licence.  
+- **Mohu zpracovávat velké soubory ZIP?** Ano — zpracovávejte je po dávkách a použijte v Javě `ExecutorService` pro paralelní extrakci.  
+- **Je tento přístup thread‑safe?** Knihovna je thread‑safe, pokud každý vlákno pracuje se svou vlastní instancí `Metadata`.  
 
-## Jak extrahovat komentáře ZIP pomocí GroupDocs.Metadata
+## Jak extrahovat zip metadata java?
 
-`Metadata` je vstupní třída pro čtení informací o archivu. `getRootPackageGeneric()` vrací obecný kořenový balíček představující archiv.
+Načtěte soubor ZIP pomocí objektu `Metadata` a zavolejte `getRootPackageGeneric().getComment()`, abyste získali řetězec komentáře, poté použijte `getTotalEntries()` pro získání počtu položek. Tento dvoustupňový vzor funguje jak pro běžné, tak pro archiv ZIP chráněný heslem, čímž eliminuje potřebu nízkoúrovňové manipulace se streamy.
 
-Načtěte ZIP archiv a přečtěte jeho komentář během pouhých dvou řádků kódu. Tento přímý odstavec okamžitě odpovídá na otázku: vytvoříte objekt `Metadata` ukazující na ZIP soubor, poté zavoláte `getRootPackageGeneric().getComment()` a získáte řetězec komentáře. Stejná instance `Metadata` vám také poskytne rychlý počet položek pomocí `getTotalEntries()`. Tento přístup eliminuje nutnost nízkoúrovňové manipulace se streamy a funguje jak pro běžné, tak pro archiv chráněný heslem.
+### Co je třída `Metadata`?
+
+`Metadata` je hlavní vstupní třída pro čtení informací o archivu v GroupDocs.Metadata. Zahrnuje přístup k souborovému systému, dešifrování a parsování formátu, což vám umožňuje pracovat s jakýmkoli podporovaným typem archivu prostřednictvím jednotného API.
 
 ### Proč používat GroupDocs.Metadata pro Javu?
 
-GroupDocs.Metadata podporuje **5 hlavních formátů archivů** (ZIP, RAR, 7z, TAR, GZIP) a může zpracovávat archivy s **až 10 000 položkami** bez načítání celého souboru do paměti. Vestavěná obsluha chyb snižuje potřebu vlastního try‑catch kódu a API funguje na Java 8‑17, což zajišťuje širokou kompatibilitu napříč moderními projekty.
+GroupDocs.Metadata podporuje **5 hlavních formátů archivů** (ZIP, RAR, 7z, TAR, GZIP) a může zpracovávat archivy s **až 10 000 položkami** bez načítání celého souboru do paměti. Vestavěná správa chyb snižuje potřebu vlastní logiky try‑catch a API funguje na Java 8‑17, což zajišťuje širokou kompatibilitu s moderními projekty.
 
-### Požadavky
+## Požadavky
 - Java Development Kit (JDK) 8 nebo novější nainstalovaný.  
-- IDE jako IntelliJ IDEA, Eclipse nebo NetBeans.  
-- Základní znalost Javy (třídy, try‑with‑resources, streamy).  
-- Knihovna GroupDocs.Metadata přidaná přes Maven nebo jako ruční JAR.
+- IDE, jako je IntelliJ IDEA, Eclipse nebo NetBeans.  
+- Základní znalosti Javy (třídy, try‑with‑resources, streamy).  
+- Knihovna GroupDocs.Metadata přidána přes Maven nebo jako ruční JAR.
 
-### Požadované knihovny
+## Požadované knihovny
 
 Zahrňte knihovnu GroupDocs.Metadata. Můžete ji přidat přes Maven pro správu závislostí nebo stáhnout přímo z webu GroupDocs.
 
-#### Nastavení Maven
+### Nastavení Maven
 
-Přidejte repozitář GroupDocs a závislost metadata do souboru `pom.xml`:
+Add the GroupDocs repository and the metadata dependency to your `pom.xml` file:
 
 ```xml
 <repositories>
@@ -119,18 +127,18 @@ Přidejte repozitář GroupDocs a závislost metadata do souboru `pom.xml`:
 </dependencies>
 ```
 
-#### Přímé stažení
+### Přímé stažení
 
-Alternativně stáhněte nejnovější verzi GroupDocs.Metadata pro Java z [GroupDocs.Metadata Java download page](https://releases.groupdocs.com/metadata/java/). Přidejte stažený JAR soubor do cesty sestavení vašeho projektu.
+Alternativně stáhněte nejnovější verzi GroupDocs.Metadata pro Javu z [GroupDocs.Metadata Java download page](https://releases.groupdocs.com/metadata/java/). Přidejte stažený soubor JAR do cesty sestavení vašeho projektu.
 
-#### Kroky získání licence
-- **Free trial:** Začněte s bezplatnou zkušební verzí dostupnou na webu GroupDocs.  
-- **Temporary license:** Získejte dočasnou licenci pro plný přístup návštěvou [GroupDocs Licensing](https://purchase.groupdocs.com/temporary-license/).  
-- **Purchase:** Zvažte zakoupení licence pro dlouhodobé používání.
+### Kroky získání licence
+- **Bezplatná zkušební verze:** Začněte s bezplatnou zkušební verzí dostupnou na webu GroupDocs.  
+- **Dočasná licence:** Získejte dočasnou licenci pro plný přístup návštěvou [GroupDocs Licensing](https://purchase.groupdocs.com/temporary-license/).  
+- **Nákup:** Zvažte zakoupení licence pro dlouhodobé používání.
 
-#### Základní inicializace a nastavení
+## Základní inicializace a nastavení
 
-Třída `Metadata` je vstupním bodem pro čtení jakéhokoli podporovaného archivu. Zahrnuje přístup k souborovému systému, dešifrování a parsování formátu.
+Třída `Metadata` je vstupním bodem pro čtení libovolného podporovaného archivu. Zahrnuje přístup k souborovému systému, dešifrování a parsování formátu.
 
 ```java
 import com.groupdocs.metadata.Metadata;
@@ -148,9 +156,9 @@ public class MetadataExtractor {
 }
 ```
 
-### Extrahování komentářů archivu a počtu položek
+## Extrahování komentářů archivu a počtu položek
 
-Nyní získáme komentář a spočítáme položky v ZIP souboru:
+Metoda `getRootPackageGeneric()` vrací obecný kořenový balíček představující archiv, což umožňuje přístup k jeho metadatům. `getComment()` získá řetězec komentáře archivu a `getTotalEntries()` vrací celkový počet položek v archivu.
 
 ```java
 import com.groupdocs.metadata.core.ZipRootPackage;
@@ -187,17 +195,17 @@ public class MetadataExtractor {
 ```
 
 #### Klíčové body
-- `getRootPackageGeneric()` získává kořenový balíček ZIP archivu, což je nezbytné pro přístup k metadatům.  
-- `getComment()` načte jakýkoli komentář spojený se ZIP souborem – užitečná funkce pro archivy, které vyžadují kontext nebo poznámky.  
-- `getTotalEntries()` poskytuje počet všech souborů v archivu, což pomáhá pochopit rozsah jeho obsahu.
+- `getRootPackageGeneric()` získává kořenový balíček archivu ZIP, což je nezbytné pro přístup k metadatům.  
+- `getComment()` načítá jakékoli komentáře spojené se souborem ZIP — užitečná funkce pro archivy, které vyžadují kontext nebo poznámky.  
+- `getTotalEntries()` poskytuje počet všech souborů v archivu, což je užitečné pro pochopení rozsahu jeho obsahu.
 
-### Procházení souborů
+## Procházení souborů
 
-Metoda pomocníka `printFileInfo` (zobrazená výše) vypisuje podrobné informace o každé položce. Ukazuje, jak můžete projít každý soubor v archivu a extrahovat vlastnosti jako název, komprimovanou velikost, metodu komprese, příznaky a časová razítka.
+Pomocná metoda `printFileInfo` (zobrazená výše) vypisuje podrobné informace pro každou položku. Ukazuje, jak můžete projít každý soubor v archivu a extrahovat vlastnosti jako název, komprimovanou velikost, metodu komprese, příznaky a časové značky.
 
-### Čtení zip archivů chráněných heslem
+## Jak číst archiv ZIP chráněný heslem pomocí GroupDocs.Metadata?
 
-Pokud potřebujete **číst zip archiv chráněný heslem**, stačí při vytváření objektu `Metadata` předat heslo:
+Pro otevření ZIP chráněného heslem předávejte heslo do konstruktoru `Metadata` (např. `new Metadata(filePath, password)`). Knihovna dešifruje archiv za běhu, po čemž můžete znovu použít stejnou logiku pro získání komentáře bez dalších změn kódu.
 
 ```java
 String password = "yourPassword";
@@ -206,61 +214,59 @@ try (Metadata metadata = new Metadata(inputZip, password)) {
 }
 ```
 
-GroupDocs.Metadata dešifruje archiv za běhu, což vám umožní použít stejnou logiku pro extrakci komentáře bez jakéhokoli dalšího kódu.
-
 ## Praktické aplikace
 
-Zde jsou některé reálné scénáře, kde se **extrahování metadata ZIP v Javě** osvědčuje:
+Zde jsou některé reálné scénáře, kde se **extract zip metadata java** osvědčuje:
 
-1. **Automatizované archivní systémy** – Použijte metadata k automatickému kategorizování a označování archivů bez ruční kontroly.  
-2. **Ověřování záloh** – Programově vypište a ověřte obsah záložních ZIP souborů, čímž zajistíte úplnost před archivací.  
-3. **Platformy pro správu obsahu** – Dynamicky zobrazujte podrobnosti o archivu (komentáře, počet položek) koncovým uživatelům, čímž zvyšujete transparentnost a důvěru.
+1. **Automatizované archivní systémy** — použijte metadata k automatickému kategorizování a označování archivů bez ruční kontroly.  
+2. **Ověřování záloh** — programově vylistujte a ověřte obsah záložních ZIP archivů, čímž zajistíte úplnost před archivací.  
+3. **Platformy pro správu obsahu** — dynamicky zobrazujte podrobnosti archivu (komentáře, počet položek) koncovým uživatelům, čímž zvyšujete transparentnost a důvěru.
 
 ## Úvahy o výkonu
 
-Při extrahování metadat z mnoha nebo velkých ZIP souborů mějte na paměti následující tipy:
+Při extrahování metadat z mnoha nebo velkých souborů ZIP mějte na paměti následující tipy:
 
-- **Efektivní využití paměti** – Rychle uvolňujte objekty; blok try‑with‑resources již pomáhá.  
-- **Dávkové zpracování** – Zpracovávejte archivy po skupinách, aby se omezil tlak na paměť.  
-- **Vláknování** – Využijte Java `ExecutorService` k paralelizaci extrakce napříč více archivy, což může přinést až 3× zrychlení na vícejádrových strojích.
+- **Efektivní využití paměti** — uvolňujte objekty okamžitě; blok try‑with‑resources již pomáhá.  
+- **Dávkové zpracování** — zpracovávejte archivy ve skupinách, aby se omezil tlak na paměť.  
+- **Vláknování** — využijte v Javě `ExecutorService` k paralelizaci extrakce napříč více archivy, čímž dosáhnete až 3× zrychlení na vícejádrových strojích.
 
 ## Časté problémy a řešení
-- **Vrácen prázdný komentář** – Ujistěte se, že ZIP skutečně obsahuje komentář; některé nástroje jej ve výchozím nastavení vynechávají.  
-- **Nepodporované kódování** – Příklad používá `cp866`; upravte znakovou sadu tak, aby odpovídala kódování vašeho archivu (např. UTF‑8).  
-- **Velké archivy způsobují OutOfMemoryError** – Zvyšte velikost haldy JVM nebo zpracovávejte soubory ve streamingovém režimu.  
-- **Selhání při čtení ZIP chráněného heslem** – Ověřte, že zadané heslo je správné a že archiv používá podporovanou šifrovací metodu.
+- **Vrácen prázdný komentář** — ujistěte se, že ZIP skutečně obsahuje komentář; některé nástroje jej ve výchozím nastavení vynechávají.  
+- **Není podporováno kódování** — příklad používá `cp866`; upravte znakovou sadu tak, aby odpovídala kódování vašeho archivu (např. UTF‑8).  
+- **Velké archivy způsobují OutOfMemoryError** — zvětšete velikost haldy JVM nebo zpracovávejte soubory ve streamovacím režimu.  
+- **Selhání ZIP chráněného heslem** — ověřte, že zadané heslo je správné a archiv používá podporovanou metodu šifrování.
 
 ## Sekce FAQ
 
-**Q: Jaký je hlavní účel extrahování ZIP metadat?**  
-A: Extrahování ZIP metadat automatizuje správu a organizaci souborových archivů bez ruční kontroly, čímž šetří čas a snižuje chyby.
+**Q: Jaký je hlavní účel extrahování metadat ZIP?**  
+A: Extrahování metadat ZIP automatizuje správu a organizaci souborových archivů bez ruční kontroly, šetří čas a snižuje chyby.
 
-**Q: Mohu pomocí GroupDocs.Metadata extrahovat metadata i z jiných formátů archivů?**  
+**Q: Mohu extrahovat metadata z jiných formátů archivů pomocí GroupDocs.Metadata?**  
 A: Ano, knihovna také podporuje RAR, 7z, TAR a GZIP, což vám poskytuje jednotné API pro různé typy komprese.
 
-**Q: Jak efektivně zacházet s velkými ZIP soubory pomocí GroupDocs.Metadata?**  
-A: Zpracovávejte soubory po dávkách, v případě potřeby zvyšte haldu JVM a použijte `ExecutorService` pro paralelní spouštění extrakcí ve vláknech.
+**Q: Jak efektivně zacházet s velkými soubory ZIP pomocí GroupDocs.Metadata?**  
+A: Zpracovávejte soubory po dávkách, v případě potřeby zvětšete haldu JVM a použijte `ExecutorService` k provádění extrakcí ve paralelních vláknech.
 
 ## Často kladené otázky
 
 **Q: Potřebuji komerční licenci pro spuštění tohoto kódu v produkci?**  
-A: Ano, pro produkční nasazení je vyžadována platná licence GroupDocs.Metadata. Bezplatná zkušební verze je k dispozici pro vyhodnocení.
+A: Ano, pro nasazení do produkce je vyžadována platná licence GroupDocs.Metadata. K dispozici je bezplatná zkušební verze pro vyhodnocení.
 
-**Q: Je možné číst zip archivy chráněné heslem?**  
-A: GroupDocs.Metadata může otevřít archiv chráněný heslem, pokud prostřednictvím API předáte správné heslo.
+**Q: Je možné číst archivy ZIP chráněné heslem?**  
+A: GroupDocs.Metadata může otevřít archivy chráněné heslem, pokud prostřednictvím API poskytnete správné heslo.
 
 **Q: Jaké verze Javy jsou podporovány?**  
-A: Knihovna funguje s Java 8 a novějšími verzemi, včetně Java 11, 17 a dalších budoucích vydání.
+A: Knihovna funguje s Java 8 a novějšími verzemi, včetně Java 11, 17 a pozdějších vydání.
 
-**Q: Mohu extrahovat jen konkrétní soubory místo procházení všech souborů?**  
-A: Ano – můžete filtrovat kolekci vrácenou metodou `getFiles()` podle názvu souboru, přípony nebo vlastních predikátů.
+**Q: Mohu extrahovat pouze konkrétní soubory místo procházení všech souborů?**  
+A: Ano — můžete filtrovat kolekci vrácenou metodou `getFiles()` podle názvu souboru, přípony nebo vlastních predikátů.
 
-**Last Updated:** 2026-10-01  
-**Tested With:** GroupDocs.Metadata 24.12 for Java  
-**Author:** GroupDocs
+**Poslední aktualizace:** 2026-12-11  
+**Testováno s:** GroupDocs.Metadata 24.12 pro Javu  
+**Autor:** GroupDocs
 
 ## Související tutoriály
 
-- [Odstranit uživatelské komentáře zip archivů Groupdocs Metadata Java](/metadata/java/archive-formats/remove-user-comments-zip-archives-groupdocs-metadata-java/)
-- [Aktualizovat komentáře zip archivu Groupdocs Metadata Java](/metadata/java/archive-formats/update-zip-archive-comments-groupdocs-metadata-java/)
-- [Extrahovat metadata TAR Groupdocs Java Guide](/metadata/java/archive-formats/extract-tar-metadata-groupdocs-java-guide/)
+- [Odstranit uživatelské komentáře z archivů ZIP Groupdocs Metadata Java](/metadata/java/archive-formats/remove-user-comments-zip-archives-groupdocs-metadata-java/)
+- [Aktualizovat komentáře archivů ZIP Groupdocs Metadata Java](/metadata/java/archive-formats/update-zip-archive-comments-groupdocs-metadata-java/)
+- [Extrahovat metadata TAR Groupdocs Java průvodce](/metadata/java/archive-formats/extract-tar-metadata-groupdocs-java-guide/)

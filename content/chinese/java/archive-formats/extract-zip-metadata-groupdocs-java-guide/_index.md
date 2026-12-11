@@ -1,17 +1,20 @@
 ---
-date: '2026-10-01'
-description: 了解如何使用 GroupDocs.Metadata for Java 提取 zip 元数据（java）并读取受密码保护的 ZIP 档案。本指南展示了逐步提取注释和其他档案元数据的过程。
+date: '2026-12-11'
+description: 了解如何使用 GroupDocs.Metadata for Java 提取 zip 元数据并读取受密码保护的 ZIP 档案。本分步指南展示了如何提取注释、统计条目数量，以及高效处理大型或加密档案。
+images:
+- /java/archive-formats/extract-zip-metadata-groupdocs-java-guide/og-image.png
 keywords:
 - extract zip metadata java
-- GroupDocs.Metadata for Java
-- digital archive management
-lastmod: '2026-10-01'
-og_description: 使用 GroupDocs.Metadata 提取 zip 元数据（java）。请按照本逐步 Java 教程读取 ZIP 注释、处理受密码保护的档案，并高效处理大文件。
+- read password protected zip
+- GroupDocs.Metadata Java
+- archive metadata extraction
+lastmod: '2026-12-11'
+og_description: 使用 GroupDocs.Metadata 提取 zip 元数据。本教程解释了如何在 Java 中读取 ZIP 注释、统计条目并打开受密码保护的档案，以及大型文件的性能技巧。
 og_image_alt: Screenshot of Java code extracting ZIP metadata with GroupDocs.Metadata
-og_title: 使用 GroupDocs.Metadata 提取 zip 元数据（java）– 快速指南
+og_title: 使用 GroupDocs.Metadata 提取 zip 元数据 – 综合指南
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-01'
+  dateModified: '2026-12-11'
   description: Learn how to extract zip metadata java and read password‑protected
     ZIP archives using GroupDocs.Metadata for Java. This guide shows step‑by‑step
     extraction of comments and other archive metadata.
@@ -56,46 +59,50 @@ tags:
 - zip metadata
 - GroupDocs.Metadata
 - Java archive processing
-title: 如何使用 GroupDocs.Metadata 提取 zip 元数据（Java）
+- read password protected zip
+- extract zip metadata java
+title: 使用 GroupDocs.Metadata 在 Java 中提取 zip 元数据的指南
 type: docs
 url: /zh/java/archive-formats/extract-zip-metadata-groupdocs-java-guide/
 weight: 1
 ---
 
-# 如何使用 GroupDocs.Metadata 提取 zip 元数据 java
+# 如何使用 GroupDocs.Metadata 提取 zip 元数据（Java）
 
-在本综合教程中，您将学习如何 **extract zip metadata java** 并使用 GroupDocs.Metadata 读取受密码保护的 ZIP 存档。完成后，您将能够提取可选的注释字符串、统计条目数量并检查文件级属性——全部无需手动打开存档。这一能力对于自动归档系统、备份验证流水线以及需要以编程方式展示存档细节的内容管理平台至关重要。
+在本综合教程中，您将学习如何 **extract zip metadata java** 并使用 GroupDocs.Metadata 读取受密码保护的 ZIP 存档。完成后，您将能够获取可选的注释字符串、统计条目数量并检查文件级属性——全部无需手动打开存档。此功能对于自动归档系统、备份验证流水线以及需要以编程方式展示存档细节的内容管理平台至关重要。
 
 ## 快速答案
-- **“extract zip metadata java” 是什么意思？** 指使用 Java 代码检索 ZIP 存档内部的注释字段及其他描述性信息。  
-- **哪个库最适合此任务？** GroupDocs.Metadata for Java 提供简洁的高级 API，抽象了 ZIP 格式细节。  
-- **我需要许可证吗？** 提供免费试用，但生产部署需要永久许可证。  
-- **我可以处理大型 ZIP 文件吗？** 可以——将其分批处理，并使用 Java 的 `ExecutorService` 进行并行提取。  
-- **此方法是线程安全的吗？** 只要每个线程使用各自的 `Metadata` 实例，库即为线程安全。
+- **“extract zip metadata java” 是什么意思？** 这意味着使用 Java 代码检索 ZIP 存档内部存储的注释字段和其他描述性信息。  
+- **哪个库最适合此任务？** GroupDocs.Metadata for Java 提供了简洁的高级 API，抽象了 ZIP 格式的细节。  
+- **我需要许可证吗？** 可以使用免费试用版，但在生产部署中需要永久许可证。  
+- **我可以处理大型 ZIP 文件吗？** 可以——将它们分批处理，并使用 Java 的 `ExecutorService` 进行并行提取。  
+- **这种方法是线程安全的吗？** 只要每个线程使用各自的 `Metadata` 实例，该库就是线程安全的。  
 
-## 如何使用 GroupDocs.Metadata 提取 zip 注释
+## 如何提取 zip 元数据（Java）？
 
-`Metadata` 是读取存档信息的入口类。`getRootPackageGeneric()` 返回表示存档的通用根包。
+使用 `Metadata` 对象加载 ZIP 文件，并调用 `getRootPackageGeneric().getComment()` 获取注释字符串，然后使用 `getTotalEntries()` 获取条目计数。这种两步模式适用于普通和受密码保护的存档，省去了低层流处理的需求。
 
-仅用两行代码即可加载 ZIP 存档并读取其注释。此直接回答段落立即满足问题：创建指向 ZIP 文件的 `Metadata` 对象，然后调用 `getRootPackageGeneric().getComment()` 获取注释字符串。同一 `Metadata` 实例还能通过 `getTotalEntries()` 快速统计条目数量。此方法避免了低层流处理，适用于普通和受密码保护的存档。
+### 什么是 `Metadata` 类？
 
-### 为什么选择 GroupDocs.Metadata for Java？
+`Metadata` 是 GroupDocs.Metadata 中读取存档信息的主要入口类。它封装了文件系统访问、解密和格式解析，使您能够通过统一的 API 处理任何受支持的存档类型。
 
-GroupDocs.Metadata 支持 **5 大存档格式**（ZIP、RAR、7z、TAR、GZIP），并且能够在 **不将整个文件加载到内存** 的情况下处理 **多达 10 000 条条目** 的存档。内置错误处理减少了自定义 try‑catch 逻辑的需求，API 兼容 Java 8‑to‑17，确保在现代项目中的广泛兼容性。
+### 为什么在 Java 中使用 GroupDocs.Metadata？
 
-### 前置条件
+GroupDocs.Metadata 支持 **5 种主要存档格式**（ZIP、RAR、7z、TAR、GZIP），并且能够在不将整个文件加载到内存的情况下处理 **多达 10 000 条目** 的存档。其内置错误处理减少了自定义 try‑catch 逻辑的需求，且 API 兼容 Java 8‑17，确保在现代项目中的广泛兼容性。
+
+## 前置条件
 - 已安装 Java Development Kit (JDK) 8 或更高版本。  
 - 使用 IntelliJ IDEA、Eclipse 或 NetBeans 等 IDE。  
-- 具备基本的 Java 知识（类、try‑with‑resources、流）。  
-- 通过 Maven 或手动 JAR 添加 GroupDocs.Metadata 库。
+- 具备基础 Java 知识（类、try‑with‑resources、流）。  
+- 通过 Maven 或手动 JAR 添加 GroupDocs.Metadata 库。  
 
-### 必需的库
+## 必需的库
 
-引入 GroupDocs.Metadata 库。您可以通过 Maven 管理依赖，或直接从 GroupDocs 官网下载。
+包含 GroupDocs.Metadata 库。您可以通过 Maven 添加以进行依赖管理，或直接从 GroupDocs 网站下载。
 
-#### Maven 设置
+### Maven 设置
 
-在 `pom.xml` 文件中添加 GroupDocs 仓库和 metadata 依赖：
+在您的 `pom.xml` 文件中添加 GroupDocs 仓库和 metadata 依赖：
 
 ```xml
 <repositories>
@@ -115,18 +122,18 @@ GroupDocs.Metadata 支持 **5 大存档格式**（ZIP、RAR、7z、TAR、GZIP）
 </dependencies>
 ```
 
-#### 直接下载
+### 直接下载
 
-或者，从 [GroupDocs.Metadata Java download page](https://releases.groupdocs.com/metadata/java/) 下载最新的 GroupDocs.Metadata for Java 版本。将下载的 JAR 文件添加到项目的构建路径中。
+或者，从 [GroupDocs.Metadata Java 下载页面](https://releases.groupdocs.com/metadata/java/) 下载最新版本的 GroupDocs.Metadata for Java。将下载的 JAR 文件添加到项目的构建路径中。
 
-#### 许可证获取步骤
-- **免费试用：** 在 GroupDocs 网站上启动免费试用。  
-- **临时许可证：** 访问 [GroupDocs Licensing](https://purchase.groupdocs.com/temporary-license/) 获取临时许可证以获得完整访问权限。  
-- **购买：** 考虑购买长期使用的许可证。
+### 许可证获取步骤
+- **Free trial:** 在 GroupDocs 网站上开始免费试用。  
+- **Temporary license:** 访问 [GroupDocs Licensing](https://purchase.groupdocs.com/temporary-license/) 获取临时许可证以获得完整访问权限。  
+- **Purchase:** 考虑购买长期使用的许可证。  
 
-#### 基本初始化和设置
+## 基本初始化和设置
 
-`Metadata` 类是读取任何受支持存档的入口。它封装了文件系统访问、解密和格式解析。
+`Metadata` 类是读取任何受支持存档的入口点。它封装了文件系统访问、解密和格式解析。
 
 ```java
 import com.groupdocs.metadata.Metadata;
@@ -144,9 +151,9 @@ public class MetadataExtractor {
 }
 ```
 
-### 提取存档注释和条目计数
+## 提取存档注释和条目计数
 
-现在让我们检索 ZIP 文件的注释并统计条目数量：
+`getRootPackageGeneric()` 方法返回表示存档的通用根包，允许访问其元数据。`getComment()` 获取存档的注释字符串，`getTotalEntries()` 返回存档中条目的总数。
 
 ```java
 import com.groupdocs.metadata.core.ZipRootPackage;
@@ -182,18 +189,18 @@ public class MetadataExtractor {
 }
 ```
 
-#### 关键要点
-- `getRootPackageGeneric()` 获取 ZIP 存档的根包，是访问元数据的关键。  
-- `getComment()` 获取与 ZIP 文件关联的任何注释——对需要上下文或备注的存档非常有用。  
-- `getTotalEntries()` 提供存档中所有文件的计数，有助于了解其内容范围。
+#### 关键点
+- `getRootPackageGeneric()` 检索 ZIP 存档的根包，是访问元数据的关键。  
+- `getComment()` 获取与 ZIP 文件关联的任何注释——对于需要上下文或备注的存档非常有用。  
+- `getTotalEntries()` 提供存档中所有文件的计数，有助于了解其内容范围。  
 
-### 遍历文件
+## 遍历文件
 
-`printFileInfo` 辅助方法（如上所示）会打印每个条目的详细信息。它演示了如何遍历存档中的每个文件并提取诸如名称、压缩大小、压缩方式、标志和时间戳等属性。
+`printFileInfo` 辅助方法（如上所示）会打印每个条目的详细信息。它演示了如何遍历存档中的每个文件并提取属性，如名称、压缩大小、压缩方式、标志和时间戳。
 
-### 读取受密码保护的 zip 存档
+## 如何使用 GroupDocs.Metadata 读取受密码保护的 ZIP 存档？
 
-如果需要 **read password‑protected zip** 文件，只需在构造 `Metadata` 对象时提供密码：
+要打开受密码保护的 ZIP，请将密码传递给 `Metadata` 构造函数（例如 `new Metadata(filePath, password)`）。库会即时解密存档，随后您可以在不做任何额外代码更改的情况下重复使用相同的注释提取逻辑。
 
 ```java
 String password = "yourPassword";
@@ -202,63 +209,59 @@ try (Metadata metadata = new Metadata(inputZip, password)) {
 }
 ```
 
-GroupDocs.Metadata 将在运行时解密存档，使您能够使用相同的注释提取逻辑，无需额外代码。
-
 ## 实际应用
 
-以下是一些提取 zip 元数据 java 能发挥作用的真实场景：
-
-1. **自动归档系统** – 使用元数据自动对存档进行分类和标记，无需人工检查。  
-2. **备份验证** – 以编程方式列出并验证备份 ZIP 的内容，确保在保留前完整无缺。  
-3. **内容管理平台** – 动态向终端用户展示存档详情（注释、条目计数），提升透明度和信任度。
+以下是一些提取 zip 元数据（Java）表现突出的实际场景：
+1. **Automated archiving systems** – 使用元数据自动对存档进行分类和标记，无需人工检查。  
+2. **Backup verification** – 以编程方式列出并验证备份 ZIP 的内容，确保在保留前完整无缺。  
+3. **Content‑management platforms** – 动态向终端用户展示存档细节（注释、条目计数），提升透明度和信任度。  
 
 ## 性能考虑
 
-在从大量或大型 ZIP 文件中提取元数据时，请注意以下技巧：
-
-- **高效内存使用** – 及时释放对象；try‑with‑resources 已经有助于此。  
-- **批量处理** – 将存档分组处理，以限制内存压力。  
-- **线程化** – 利用 Java 的 `ExecutorService` 在多个存档之间并行提取，在多核机器上可实现约 3 倍的加速。
+在从大量或大型 ZIP 文件中提取元数据时，请注意以下提示：
+- **Efficient memory use** – 及时释放对象；try‑with‑resources 块已经有助于此。  
+- **Batch processing** – 将存档分组处理，以限制内存压力。  
+- **Threading** – 利用 Java 的 `ExecutorService` 在多个存档之间并行提取，可在多核机器上实现最高 3 倍的加速。  
 
 ## 常见问题及解决方案
-- **返回空注释** – 确认 ZIP 实际包含注释；某些工具默认不写入。  
-- **不支持的编码** – 示例使用 `cp866`；请根据存档的实际编码（如 UTF‑8）调整字符集。  
-- **大型存档导致 OutOfMemoryError** – 增加 JVM 堆大小或采用流式处理模式。  
-- **受密码保护的 ZIP 失败** – 验证提供的密码是否正确，以及存档是否使用受支持的加密方式。
+- **Empty comment returned** – 确认 ZIP 实际包含注释；某些工具默认会省略。  
+- **Unsupported encoding** – 示例使用 `cp866`；请将字符集调整为匹配存档的编码（例如 UTF‑8）。  
+- **Large archives cause OutOfMemoryError** – 增加 JVM 堆大小或以流模式处理文件。  
+- **Password‑protected ZIP fails** – 验证提供的密码是否正确，以及存档是否使用受支持的加密方式。  
 
 ## FAQ 部分
 
 **Q: 提取 ZIP 元数据的主要目的是什么？**  
-A: 提取 ZIP 元数据可在无需人工检查的情况下自动管理和组织文件存档，节省时间并降低错误率。
+A: 提取 ZIP 元数据可实现对文件存档的自动管理和组织，无需人工检查，从而节省时间并降低错误。
 
-**Q: 我可以使用 GroupDocs.Metadata 从其他存档格式中提取元数据吗？**  
-A: 可以，库同样支持 RAR、7z、TAR 和 GZIP，提供统一的 API 处理多种压缩类型。
+**Q: 我可以使用 GroupDocs.Metadata 提取其他存档格式的元数据吗？**  
+A: 可以，库同样支持 RAR、7z、TAR 和 GZIP，为各种压缩类型提供统一的 API。
 
 **Q: 如何使用 GroupDocs.Metadata 高效处理大型 ZIP 文件？**  
 A: 将文件分批处理，必要时增大 JVM 堆，并使用 `ExecutorService` 在并行线程中运行提取。
 
-## 常见问答
+## 常见问题
 
 **Q: 在生产环境中运行此代码是否需要商业许可证？**  
-A: 是的，生产部署必须使用有效的 GroupDocs.Metadata 许可证。可使用免费试用进行评估。
+A: 是的，生产部署需要有效的 GroupDocs.Metadata 许可证。可使用免费试用版进行评估。
 
 **Q: 能读取受密码保护的 ZIP 存档吗？**  
-A: 可以，只需通过 API 提供正确的密码，GroupDocs.Metadata 即可打开受密码保护的存档。
+A: 当您通过 API 提供正确密码时，GroupDocs.Metadata 可以打开受密码保护的存档。
 
 **Q: 支持哪些 Java 版本？**  
-A: 该库兼容 Java 8 及更高版本，包括 Java 11、17 以及后续发布。
+A: 该库兼容 Java 8 及更高版本，包括 Java 11、17 以及后续版本。
 
-**Q: 能只提取特定文件条目而不是遍历所有文件吗？**  
-A: 可以——您可以对 `getFiles()` 返回的集合按文件名、扩展名或自定义谓词进行过滤。
+**Q: 我可以只提取特定文件条目而不是遍历所有文件吗？**  
+A: 可以——您可以根据文件名、扩展名或自定义谓词过滤 `getFiles()` 返回的集合。
 
 ---
 
-**最后更新：** 2026-10-01  
+**最后更新：** 2026-12-11  
 **测试环境：** GroupDocs.Metadata 24.12 for Java  
 **作者：** GroupDocs
 
 ## 相关教程
 
-- [Remove User Comments Zip Archives Groupdocs Metadata Java](/metadata/java/archive-formats/remove-user-comments-zip-archives-groupdocs-metadata-java/)
-- [Update Zip Archive Comments Groupdocs Metadata Java](/metadata/java/archive-formats/update-zip-archive-comments-groupdocs-metadata-java/)
-- [Extract Tar Metadata Groupdocs Java Guide](/metadata/java/archive-formats/extract-tar-metadata-groupdocs-java-guide/)
+- [删除用户注释的 Zip 存档 Groupdocs Metadata Java](/metadata/java/archive-formats/remove-user-comments-zip-archives-groupdocs-metadata-java/)
+- [更新 Zip 存档注释 Groupdocs Metadata Java](/metadata/java/archive-formats/update-zip-archive-comments-groupdocs-metadata-java/)
+- [提取 Tar 元数据 Groupdocs Java 指南](/metadata/java/archive-formats/extract-tar-metadata-groupdocs-java-guide/)

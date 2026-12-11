@@ -1,21 +1,25 @@
 ---
-date: '2026-10-01'
+date: '2026-12-11'
 description: Pelajari cara mengekstrak metadata zip java dan membaca arsip ZIP yang
-  dilindungi kata sandi menggunakan GroupDocs.Metadata untuk Java. Panduan ini menunjukkan
-  ekstraksi langkah demi langkah komentar dan metadata arsip lainnya.
+  dilindungi kata sandi menggunakan GroupDocs.Metadata untuk Java. Panduan langkah
+  demi langkah ini menunjukkan cara mengambil komentar, menghitung entri, dan menangani
+  arsip besar atau terenkripsi secara efisien.
+images:
+- /java/archive-formats/extract-zip-metadata-groupdocs-java-guide/og-image.png
 keywords:
 - extract zip metadata java
-- GroupDocs.Metadata for Java
-- digital archive management
-lastmod: '2026-10-01'
-og_description: Ekstrak metadata zip java menggunakan GroupDocs.Metadata. Ikuti tutorial
-  Java langkah demi langkah ini untuk membaca komentar ZIP, menangani arsip yang dilindungi
-  kata sandi, dan memproses file besar secara efisien.
+- read password protected zip
+- GroupDocs.Metadata Java
+- archive metadata extraction
+lastmod: '2026-12-11'
+og_description: Ekstrak metadata zip java dengan GroupDocs.Metadata. Tutorial ini
+  menjelaskan cara membaca komentar ZIP, menghitung entri, dan membuka arsip yang
+  dilindungi kata sandi di Java, serta tips kinerja untuk file besar.
 og_image_alt: Screenshot of Java code extracting ZIP metadata with GroupDocs.Metadata
-og_title: Ekstrak metadata zip java dengan GroupDocs.Metadata – panduan cepat
+og_title: Ekstrak metadata zip java dengan GroupDocs.Metadata – panduan komprehensif
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-01'
+  dateModified: '2026-12-11'
   description: Learn how to extract zip metadata java and read password‑protected
     ZIP archives using GroupDocs.Metadata for Java. This guide shows step‑by‑step
     extraction of comments and other archive metadata.
@@ -60,6 +64,8 @@ tags:
 - zip metadata
 - GroupDocs.Metadata
 - Java archive processing
+- read password protected zip
+- extract zip metadata java
 title: Cara mengekstrak metadata zip java dengan GroupDocs.Metadata
 type: docs
 url: /id/java/archive-formats/extract-zip-metadata-groupdocs-java-guide/
@@ -68,38 +74,40 @@ weight: 1
 
 # Cara mengekstrak metadata zip java dengan GroupDocs.Metadata
 
-Dalam tutorial komprehensif ini Anda akan belajar cara **extract zip metadata java** dan membaca arsip ZIP yang dilindungi kata sandi menggunakan GroupDocs.Metadata. Pada akhirnya Anda akan dapat mengambil string komentar opsional, menghitung entri, dan memeriksa properti tingkat file—semua tanpa membuka arsip secara manual. Kemampuan ini penting untuk sistem pengarsipan otomatis, pipeline verifikasi cadangan, dan platform manajemen konten yang perlu menampilkan detail arsip secara programatis.
+Dalam tutorial komprehensif ini Anda akan belajar cara **extract zip metadata java** dan membaca arsip ZIP yang dilindungi kata sandi menggunakan GroupDocs.Metadata. Pada akhir tutorial Anda akan dapat mengambil string komentar opsional, menghitung entri, dan memeriksa properti tingkat file—semua tanpa harus membuka arsip secara manual. Kemampuan ini penting untuk sistem pengarsipan otomatis, pipeline verifikasi cadangan, dan platform manajemen konten yang perlu menampilkan detail arsip secara programatis.
 
 ## Jawaban Cepat
-- **What does “extract zip metadata java” mean?** Itu berarti mengambil bidang komentar dan informasi deskriptif lainnya yang disimpan di dalam arsip ZIP menggunakan kode Java.  
-- **Which library is best for this task?** GroupDocs.Metadata for Java menawarkan API tingkat tinggi yang ringkas yang mengabstraksi detail format ZIP.  
-- **Do I need a license?** Versi percobaan gratis tersedia, tetapi lisensi permanen diperlukan untuk penerapan produksi.  
-- **Can I process large ZIP files?** Ya—proses dalam batch dan gunakan `ExecutorService` Java untuk ekstraksi paralel.  
-- **Is this approach thread‑safe?** Perpustakaan ini thread‑safe selama setiap thread bekerja dengan instance `Metadata` masing‑masing.
+- **What does “extract zip metadata java” mean?** Artinya mengambil bidang komentar dan informasi deskriptif lainnya yang disimpan di dalam arsip ZIP menggunakan kode Java.  
+- **Which library is best for this task?** GroupDocs.Metadata untuk Java menawarkan API tingkat tinggi yang ringkas yang menyembunyikan detail format ZIP.  
+- **Do I need a license?** Apakah saya memerlukan lisensi? Uji coba gratis tersedia, tetapi lisensi permanen diperlukan untuk penerapan produksi.  
+- **Can I process large ZIP files?** Bisakah saya memproses file ZIP besar? Ya—proses dalam batch dan gunakan `ExecutorService` Java untuk ekstraksi paralel.  
+- **Is this approach thread‑safe?** Apakah pendekatan ini thread‑safe? Perpustakaan ini thread‑safe selama setiap thread bekerja dengan instance `Metadata` masing‑masing.  
 
-## Cara mengekstrak komentar zip menggunakan GroupDocs.Metadata
+## Cara mengekstrak zip metadata java?
 
-`Metadata` adalah kelas entry point untuk membaca informasi arsip. `getRootPackageGeneric()` mengembalikan paket root generik yang mewakili arsip.
+Muat file ZIP dengan objek `Metadata` dan panggil `getRootPackageGeneric().getComment()` untuk mendapatkan string komentar, kemudian gunakan `getTotalEntries()` untuk menghitung entri. Pola dua langkah ini bekerja untuk arsip reguler maupun yang dilindungi kata sandi, menghilangkan kebutuhan penanganan aliran tingkat rendah.
 
-Muat arsip ZIP dan baca komentarnya hanya dalam dua baris kode. Paragraf jawaban langsung ini memenuhi pertanyaan secara langsung: Anda membuat objek `Metadata` yang menunjuk ke file ZIP, kemudian memanggil `getRootPackageGeneric().getComment()` untuk mendapatkan string komentar. Instance `Metadata` yang sama juga memberi Anda hitungan cepat entri melalui `getTotalEntries()`. Pendekatan ini menghindari penanganan stream tingkat rendah dan bekerja untuk arsip reguler maupun yang dilindungi kata sandi.
+### Apa itu kelas `Metadata`?
+
+`Metadata` adalah kelas titik masuk utama untuk membaca informasi arsip di GroupDocs.Metadata. Ia mengenkapsulasi akses sistem file, dekripsi, dan parsing format, memungkinkan Anda bekerja dengan tipe arsip yang didukung melalui API terpadu.
 
 ### Mengapa menggunakan GroupDocs.Metadata untuk Java?
 
-GroupDocs.Metadata mendukung **5 format arsip utama** (ZIP, RAR, 7z, TAR, GZIP) dan dapat memproses arsip dengan **hingga 10 000 entri** tanpa memuat seluruh file ke memori. Penanganan error bawaan mengurangi kebutuhan akan logika try‑catch khusus, dan API bekerja pada Java 8‑to‑17, memastikan kompatibilitas luas pada proyek modern.
+GroupDocs.Metadata mendukung **5 format arsip utama** (ZIP, RAR, 7z, TAR, GZIP) dan dapat memproses arsip dengan **hingga 10 000 entri** tanpa memuat seluruh file ke memori. Penanganan error bawaan mengurangi kebutuhan logika try‑catch khusus, dan API berfungsi pada Java 8‑to‑17, memastikan kompatibilitas luas di proyek modern.
 
-### Prasyarat
+## Prasyarat
 - Java Development Kit (JDK) 8 atau yang lebih baru terpasang.  
 - Sebuah IDE seperti IntelliJ IDEA, Eclipse, atau NetBeans.  
 - Pengetahuan dasar Java (kelas, try‑with‑resources, stream).  
 - Perpustakaan GroupDocs.Metadata ditambahkan melalui Maven atau sebagai JAR manual.
 
-### Perpustakaan yang Diperlukan
+## Perpustakaan yang Diperlukan
 
 Sertakan perpustakaan GroupDocs.Metadata. Anda dapat menambahkannya melalui Maven untuk manajemen dependensi atau mengunduh langsung dari situs web GroupDocs.
 
-#### Pengaturan Maven
+### Pengaturan Maven
 
-Add the GroupDocs repository and the metadata dependency to your `pom.xml` file:
+Tambahkan repositori GroupDocs dan dependensi metadata ke file `pom.xml` Anda:
 
 ```xml
 <repositories>
@@ -119,18 +127,18 @@ Add the GroupDocs repository and the metadata dependency to your `pom.xml` file:
 </dependencies>
 ```
 
-#### Unduhan Langsung
+### Unduh Langsung
 
-Atau, unduh versi terbaru GroupDocs.Metadata untuk Java dari [GroupDocs.Metadata Java download page](https://releases.groupdocs.com/metadata/java/). Tambahkan file JAR yang diunduh ke jalur build proyek Anda.
+Sebagai alternatif, unduh versi terbaru GroupDocs.Metadata untuk Java dari [GroupDocs.Metadata Java download page](https://releases.groupdocs.com/metadata/java/). Tambahkan file JAR yang diunduh ke jalur build proyek Anda.
 
-#### Langkah-langkah Akuisisi Lisensi
-- **Free trial:** Mulai dengan percobaan gratis yang tersedia di situs web GroupDocs.  
+### Langkah-langkah memperoleh lisensi
+- **Free trial:** Mulai dengan uji coba gratis yang tersedia di situs web GroupDocs.  
 - **Temporary license:** Dapatkan lisensi sementara untuk akses penuh dengan mengunjungi [GroupDocs Licensing](https://purchase.groupdocs.com/temporary-license/).  
 - **Purchase:** Pertimbangkan untuk membeli lisensi untuk penggunaan jangka panjang.
 
-#### Inisialisasi dan Pengaturan Dasar
+## Inisialisasi dan Pengaturan Dasar
 
-Kelas `Metadata` adalah entry point untuk membaca arsip yang didukung apa pun. Ia mengenkapsulasi akses sistem file, dekripsi, dan parsing format.
+Kelas `Metadata` adalah titik masuk untuk membaca arsip apa pun yang didukung. Ia mengenkapsulasi akses sistem file, dekripsi, dan parsing format.
 
 ```java
 import com.groupdocs.metadata.Metadata;
@@ -148,9 +156,9 @@ public class MetadataExtractor {
 }
 ```
 
-### Mengekstrak komentar arsip dan hitungan entri
+## Mengekstrak komentar arsip dan jumlah entri
 
-Now let’s retrieve the comment and count the entries within a ZIP file:
+Metode `getRootPackageGeneric()` mengembalikan paket root generik yang mewakili arsip, memungkinkan akses ke metadata-nya. `getComment()` mengambil string komentar arsip, dan `getTotalEntries()` mengembalikan total jumlah entri dalam arsip.
 
 ```java
 import com.groupdocs.metadata.core.ZipRootPackage;
@@ -186,18 +194,18 @@ public class MetadataExtractor {
 }
 ```
 
-#### Poin-poin Penting
+#### Poin Penting
 - `getRootPackageGeneric()` mengambil paket root arsip ZIP, penting untuk mengakses metadata.  
 - `getComment()` mengambil komentar apa pun yang terkait dengan file ZIP—fitur berguna untuk arsip yang memerlukan konteks atau catatan.  
-- `getTotalEntries()` memberikan hitungan semua file dalam arsip, berguna untuk memahami ruang lingkup kontennya.
+- `getTotalEntries()` memberikan jumlah semua file dalam arsip, berguna untuk memahami ruang lingkup kontennya.
 
-### Mengiterasi file-file
+## Mengiterasi file
 
 Metode bantu `printFileInfo` (ditunjukkan di atas) mencetak informasi terperinci untuk setiap entri. Ini menunjukkan bagaimana Anda dapat menelusuri setiap file dalam arsip dan mengekstrak properti seperti nama, ukuran terkompresi, metode kompresi, flag, dan timestamp.
 
-### Membaca arsip zip yang dilindungi kata sandi
+## Cara membaca arsip zip yang dilindungi kata sandi menggunakan GroupDocs.Metadata?
 
-Jika Anda perlu **read password‑protected zip** file, cukup berikan kata sandi saat membuat objek `Metadata`:
+Untuk membuka ZIP yang dilindungi kata sandi, berikan kata sandi ke konstruktor `Metadata` (mis., `new Metadata(filePath, password)`). Perpustakaan akan mendekripsi arsip secara langsung, setelah itu Anda dapat menggunakan kembali logika ekstraksi komentar yang sama tanpa perubahan kode tambahan.
 
 ```java
 String password = "yourPassword";
@@ -206,37 +214,33 @@ try (Metadata metadata = new Metadata(inputZip, password)) {
 }
 ```
 
-GroupDocs.Metadata akan mendekripsi arsip secara langsung, memungkinkan Anda menerapkan logika ekstraksi komentar yang sama tanpa kode tambahan.
-
 ## Aplikasi Praktis
 
-Berikut beberapa skenario dunia nyata di mana extracting zip metadata java bersinar:
-
-1. **Automated archiving systems** – Gunakan metadata untuk mengkategorikan dan menandai arsip secara otomatis tanpa inspeksi manual.  
-2. **Backup verification** – Daftar dan verifikasi isi backup ZIP secara programatis, memastikan kelengkapan sebelum penyimpanan.  
-3. **Content‑management platforms** – Secara dinamis menampilkan detail arsip (komentar, hitungan entri) kepada pengguna akhir, meningkatkan transparansi dan kepercayaan.
+Berikut beberapa skenario dunia nyata di mana mengekstrak zip metadata java bersinar:
+1. **Sistem pengarsipan otomatis** – Gunakan metadata untuk mengkategorikan dan menandai arsip secara otomatis tanpa inspeksi manual.  
+2. **Backup verification** – Daftar dan verifikasi isi ZIP cadangan secara programatis, memastikan kelengkapan sebelum penyimpanan.  
+3. **Content‑management platforms** – Tampilkan detail arsip (komentar, jumlah entri) secara dinamis kepada pengguna akhir, meningkatkan transparansi dan kepercayaan.
 
 ## Pertimbangan Kinerja
 
-Saat mengekstrak metadata dari banyak atau ZIP berukuran besar, ingat tips berikut:
-
+Saat mengekstrak metadata dari banyak atau file ZIP besar, perhatikan tips berikut:
 - **Efficient memory use** – Lepaskan objek dengan cepat; blok try‑with‑resources sudah membantu.  
 - **Batch processing** – Proses arsip dalam grup untuk membatasi tekanan memori.  
-- **Threading** – Manfaatkan `ExecutorService` Java untuk memparalelkan ekstraksi pada banyak arsip, mencapai percepatan hingga 3× pada mesin multi‑core.
+- **Threading** – Manfaatkan `ExecutorService` Java untuk memparalelkan ekstraksi di banyak arsip, mencapai percepatan hingga 3× pada mesin multi‑core.
 
-## Masalah Umum dan Solusinya
+## Masalah Umum dan Solusi
 - **Empty comment returned** – Pastikan ZIP memang berisi komentar; beberapa alat menghilangkannya secara default.  
 - **Unsupported encoding** – Contoh menggunakan `cp866`; sesuaikan charset agar cocok dengan encoding arsip Anda (mis., UTF‑8).  
 - **Large archives cause OutOfMemoryError** – Tingkatkan ukuran heap JVM atau proses file dalam mode streaming.  
-- **Password‑protected ZIP fails** – Verifikasi bahwa kata sandi yang diberikan benar dan arsip menggunakan metode enkripsi yang didukung.
+- **Password‑protected ZIP fails** – Verifikasi bahwa kata sandi yang diberikan benar dan arsip menggunakan metode enkripsi yang didukung.  
 
 ## Bagian FAQ
 
 **Q: What is the primary purpose of extracting ZIP metadata?**  
-A: Extracting ZIP metadata mengotomatiskan manajemen dan organisasi arsip file tanpa inspeksi manual, menghemat waktu dan mengurangi kesalahan.
+A: Mengekstrak metadata ZIP mengotomatiskan pengelolaan dan organisasi arsip file tanpa inspeksi manual, menghemat waktu dan mengurangi kesalahan.
 
 **Q: Can I extract metadata from other archive formats using GroupDocs.Metadata?**  
-A: Ya, perpustakaan juga mendukung RAR, 7z, TAR, dan GZIP, memberi Anda API terpadu untuk berbagai tipe kompresi.
+A: Ya, perpustakaan juga mendukung RAR, 7z, TAR, dan GZIP, memberikan Anda API terpadu untuk berbagai jenis kompresi.
 
 **Q: How do I handle large ZIP files efficiently with GroupDocs.Metadata?**  
 A: Proses file dalam batch, tingkatkan heap JVM jika diperlukan, dan gunakan `ExecutorService` untuk menjalankan ekstraksi dalam thread paralel.
@@ -244,21 +248,21 @@ A: Proses file dalam batch, tingkatkan heap JVM jika diperlukan, dan gunakan `Ex
 ## Pertanyaan yang Sering Diajukan
 
 **Q: Do I need a commercial license to run this code in production?**  
-A: Ya, lisensi GroupDocs.Metadata yang valid diperlukan untuk penerapan produksi. Versi percobaan gratis tersedia untuk evaluasi.
+A: Ya, lisensi GroupDocs.Metadata yang valid diperlukan untuk penerapan produksi. Uji coba gratis tersedia untuk evaluasi.
 
 **Q: Is it possible to read password‑protected ZIP archives?**  
 A: GroupDocs.Metadata dapat membuka arsip yang dilindungi kata sandi ketika Anda memberikan kata sandi yang benar melalui API.
 
 **Q: Which Java versions are supported?**  
-A: Perpustakaan bekerja dengan Java 8 dan versi lebih baru, termasuk Java 11, 17, dan rilis selanjutnya.
+A: Perpustakaan berfungsi dengan Java 8 dan versi yang lebih baru, termasuk Java 11, 17, dan rilis selanjutnya.
 
 **Q: Can I extract only specific file entries instead of iterating all files?**  
 A: Ya—Anda dapat memfilter koleksi yang dikembalikan oleh `getFiles()` berdasarkan nama file, ekstensi, atau predikat khusus.
 
 ---
 
-**Terakhir Diperbarui:** 2026-10-01  
-**Diuji Dengan:** GroupDocs.Metadata 24.12 untuk Java  
+**Terakhir Diperbarui:** 2026-12-11  
+**Diuji Dengan:** GroupDocs.Metadata 24.12 for Java  
 **Penulis:** GroupDocs
 
 ## Tutorial Terkait

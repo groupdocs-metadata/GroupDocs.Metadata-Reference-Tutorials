@@ -1,21 +1,25 @@
 ---
-date: '2026-10-01'
+date: '2026-12-11'
 description: GroupDocs.Metadata for Java kullanarak zip metadata java nasıl çıkarılır
-  ve password‑protected ZIP arşivlerini nasıl okunur öğrenin. Bu kılavuz, yorumların
-  ve diğer arşiv metadata'sının step‑by‑step çıkarılmasını gösterir.
+  ve şifre korumalı ZIP arşivlerini nasıl okunur öğrenin. Bu adım adım rehber, yorumları
+  nasıl alacağınızı, girişleri nasıl sayacağınızı ve büyük ya da şifreli arşivleri
+  verimli bir şekilde nasıl yöneteceğinizi gösterir.
+images:
+- /java/archive-formats/extract-zip-metadata-groupdocs-java-guide/og-image.png
 keywords:
 - extract zip metadata java
-- GroupDocs.Metadata for Java
-- digital archive management
-lastmod: '2026-10-01'
-og_description: GroupDocs.Metadata kullanarak zip metadata java çıkarın. Bu step‑by‑step
-  Java öğreticisini izleyerek ZIP yorumlarını okuyun, password‑protected arşivleri
-  yönetin ve large files verimli bir şekilde işleyin.
+- read password protected zip
+- GroupDocs.Metadata Java
+- archive metadata extraction
+lastmod: '2026-12-11'
+og_description: GroupDocs.Metadata ile zip metadata java çıkarın. Bu öğretici, ZIP
+  yorumlarını nasıl okuyacağınızı, girişleri nasıl sayacağınızı ve Java'da şifre korumalı
+  arşivleri nasıl açacağınızı, ayrıca büyük dosyalar için performans ipuçlarını açıklar.
 og_image_alt: Screenshot of Java code extracting ZIP metadata with GroupDocs.Metadata
-og_title: GroupDocs.Metadata ile zip metadata java çıkarma – hızlı kılavuz
+og_title: GroupDocs.Metadata ile zip metadata java çıkarma – kapsamlı rehber
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-01'
+  dateModified: '2026-12-11'
   description: Learn how to extract zip metadata java and read password‑protected
     ZIP archives using GroupDocs.Metadata for Java. This guide shows step‑by‑step
     extraction of comments and other archive metadata.
@@ -60,44 +64,48 @@ tags:
 - zip metadata
 - GroupDocs.Metadata
 - Java archive processing
+- read password protected zip
+- extract zip metadata java
 title: GroupDocs.Metadata ile zip metadata java nasıl çıkarılır
 type: docs
 url: /tr/java/archive-formats/extract-zip-metadata-groupdocs-java-guide/
 weight: 1
 ---
 
-# GroupDocs.Metadata ile zip metadata java nasıl çıkarılır
+# GroupDocs.Metadata ile zip meta verilerini Java’da nasıl çıkarılır?
 
-Bu kapsamlı öğreticide **extract zip metadata java** nasıl yapılacağını ve GroupDocs.Metadata kullanarak şifre korumalı ZIP arşivlerini nasıl okuyacağınızı öğreneceksiniz. Sonunda isteğe bağlı yorum dizesini alabilecek, girişleri sayabilecek ve dosya‑seviyesi özellikleri inceleyebileceksiniz—arşivi manuel olarak açmadan. Bu yetenek, otomatik arşivleme sistemleri, yedek doğrulama hatları ve arşiv ayrıntılarını programlı olarak ortaya çıkarması gereken içerik‑yönetim platformları için hayati öneme sahiptir.
+Bu kapsamlı öğreticide, **extract zip metadata java** nasıl yapılır ve GroupDocs.Metadata kullanarak şifre korumalı ZIP arşivlerini nasıl okunur öğreneceksiniz. Sonunda isteğe bağlı yorum dizesini alabilecek, giriş sayısını sayabilecek ve dosya‑seviyesi özellikleri inceleyebileceksiniz—arşivi manuel olarak açmadan. Bu yetenek, otomatik arşivleme sistemleri, yedek doğrulama hatları ve arşiv ayrıntılarını programlı olarak ortaya çıkarması gereken içerik‑yönetim platformları için hayati öneme sahiptir.
 
 ## Hızlı cevaplar
-- **“extract zip metadata java” ne anlama geliyor?** Bu, bir ZIP arşivinin içinde depolanan yorum alanını ve diğer açıklayıcı bilgileri Java kodu kullanarak almayı ifade eder.  
-- **Bu görev için en iyi kütüphane hangisidir?** Java için GroupDocs.Metadata, ZIP formatı detaylarını soyutlayan özlü, yüksek‑seviyeli bir API sunar.  
-- **Bir lisansa ihtiyacım var mı?** GroupDocs web sitesinde mevcut olan ücretsiz deneme sürümüyle başlayabilirsiniz, ancak üretim dağıtımları için kalıcı bir lisans gereklidir.  
-- **Büyük ZIP dosyalarını işleyebilir miyim?** Evet—dosyaları toplu olarak işleyin ve paralel çıkarım için Java’nın `ExecutorService` i kullanın.  
-- **Bu yaklaşım iş parçacığı‑güvenli mi?** Her iş parçacığı kendi `Metadata` örneğiyle çalıştığı sürece kütüphane iş parçacığı‑güvenlidir.
+- **“extract zip metadata java” ne anlama geliyor?** Java kodu kullanarak bir ZIP arşivinin içinde depolanan yorum alanını ve diğer açıklayıcı bilgileri almaktır.  
+- **Bu görev için en iyi kütüphane hangisidir?** Java için GroupDocs.Metadata, ZIP formatı detaylarını soyutlayan özlü, yüksek‑seviye bir API sunar.  
+- **Bir lisansa ihtiyacım var mı?** Ücretsiz deneme mevcuttur, ancak üretim dağıtımları için kalıcı bir lisans gereklidir.  
+- **Büyük ZIP dosyalarını işleyebilir miyim?** Evet—dosyaları toplu olarak işleyin ve paralel çıkarma için Java’nın `ExecutorService`'ini kullanın.  
+- **Bu yaklaşım thread‑safe mi?** Her iş parçacığı kendi `Metadata` örneğiyle çalıştığı sürece kütüphane thread‑safe’dir.  
 
-## GroupDocs.Metadata kullanarak zip yorumlarını nasıl çıkarılır
+## Zip meta verilerini Java’da nasıl çıkarılır?
 
-`Metadata`, arşiv bilgilerini okumak için giriş noktası sınıfıdır. `getRootPackageGeneric()` arşivi temsil eden genel kök paketi döndürür.
+ZIP dosyasını bir `Metadata` nesnesiyle yükleyin ve yorum dizesini elde etmek için `getRootPackageGeneric().getComment()` metodunu çağırın, ardından giriş sayısı için `getTotalEntries()` metodunu kullanın. Bu iki adımlı desen, normal ve şifre korumalı arşivler için çalışır ve düşük‑seviye akış işlemlerine olan ihtiyacı ortadan kaldırır.
 
-ZIP arşivini yükleyin ve yorumunu sadece iki satır kodla okuyun. Bu doğrudan‑cevap paragrafı soruyu hemen yanıtlar: ZIP dosyasına işaret eden bir `Metadata` nesnesi oluşturursunuz, ardından yorum dizesini elde etmek için `getRootPackageGeneric().getComment()` çağırırsınız. Aynı `Metadata` örneği `getTotalEntries()` ile girişlerin hızlı bir sayısını da verir. Bu yaklaşım düşük‑seviye akış işlemlerinden kaçınır ve hem normal hem de şifre korumalı arşivlerde çalışır.
+### `Metadata` sınıfı nedir?
 
-### Neden Java için GroupDocs.Metadata kullanmalı?
+`Metadata`, GroupDocs.Metadata içinde arşiv bilgilerini okumak için birincil giriş noktası sınıfıdır. Dosya sistemi erişimini, şifre çözmeyi ve format ayrıştırmayı kapsüller, böylece birleşik bir API aracılığıyla desteklenen herhangi bir arşiv türüyle çalışabilirsiniz.
 
-GroupDocs.Metadata **5 büyük arşiv formatını** (ZIP, RAR, 7z, TAR, GZIP) destekler ve **10 000 girişe** kadar arşivleri tüm dosyayı belleğe yüklemeden işleyebilir. Yerleşik hata yönetimi, özel try‑catch mantığına olan ihtiyacı azaltır ve API Java 8‑17 arasında çalışır, modern projelerde geniş uyumluluk sağlar.
+### Java için GroupDocs.Metadata neden kullanılmalı?
 
-### Önkoşullar
+GroupDocs.Metadata **5 ana arşiv formatını** (ZIP, RAR, 7z, TAR, GZIP) destekler ve **10 000’e kadar giriş** içeren arşivleri tüm dosyayı belleğe yüklemeden işleyebilir. Yerleşik hata yönetimi, özel try‑catch mantığına olan ihtiyacı azaltır ve API, Java 8‑17 arasında çalışarak modern projelerde geniş uyumluluk sağlar.
+
+## Önkoşullar
 - Java Development Kit (JDK) 8 veya daha yeni bir sürüm yüklü.  
 - IntelliJ IDEA, Eclipse veya NetBeans gibi bir IDE.  
 - Temel Java bilgisi (sınıflar, try‑with‑resources, akışlar).  
-- Maven üzerinden veya manuel JAR olarak eklenmiş GroupDocs.Metadata kütüphanesi.
+- Maven aracılığıyla veya manuel JAR olarak eklenmiş GroupDocs.Metadata kütüphanesi.  
 
-### Gerekli kütüphaneler
+## Gerekli kütüphaneler
 
-GroupDocs.Metadata kütüphanesini dahil edin. Bağımlılık yönetimi için Maven üzerinden ekleyebilir veya doğrudan GroupDocs web sitesinden indirebilirsiniz.
+GroupDocs.Metadata kütüphanesini ekleyin. Bağımlılık yönetimi için Maven aracılığıyla ekleyebilir veya doğrudan GroupDocs web sitesinden indirebilirsiniz.
 
-#### Maven kurulumu
+### Maven kurulumu
 
 `pom.xml` dosyanıza GroupDocs deposunu ve metadata bağımlılığını ekleyin:
 
@@ -119,18 +127,18 @@ GroupDocs.Metadata kütüphanesini dahil edin. Bağımlılık yönetimi için Ma
 </dependencies>
 ```
 
-#### Doğrudan indirme
+### Doğrudan indirme
 
-Alternatif olarak, [GroupDocs.Metadata Java download page](https://releases.groupdocs.com/metadata/java/) adresinden Java için GroupDocs.Metadata'in en son sürümünü indirin. İndirilen JAR dosyasını projenizin derleme yoluna ekleyin.
+Alternatif olarak, [GroupDocs.Metadata Java indirme sayfası](https://releases.groupdocs.com/metadata/java/) adresinden Java için GroupDocs.Metadata'in en son sürümünü indirin. İndirilen JAR dosyasını projenizin derleme yoluna ekleyin.
 
-#### Lisans edinme adımları
-- **Free trial:** GroupDocs web sitesinde mevcut olan ücretsiz deneme sürümüyle başlayın.  
-- **Temporary license:** [GroupDocs Licensing](https://purchase.groupdocs.com/temporary-license/) adresini ziyaret ederek tam erişim için geçici bir lisans edinin.  
-- **Purchase:** Uzun vadeli kullanım için bir lisans satın almayı düşünün.
+### Lisans edinme adımları
+- **Ücretsiz deneme:** GroupDocs web sitesinde mevcut ücretsiz deneme ile başlayın.  
+- **Geçici lisans:** Tam erişim için [GroupDocs Lisanslama](https://purchase.groupdocs.com/temporary-license/) adresini ziyaret ederek geçici bir lisans edinin.  
+- **Satın alma:** Uzun vadeli kullanım için bir lisans satın almayı düşünün.
 
-#### Temel başlatma ve yapılandırma
+## Temel başlatma ve yapılandırma
 
-`Metadata` sınıfı, desteklenen herhangi bir arşivi okumak için giriş noktasıdır. Dosya sistemi erişimini, şifre çözmeyi ve format ayrıştırmayı kapsar.
+`Metadata` sınıfı, desteklenen herhangi bir arşivi okumak için giriş noktasıdır. Dosya sistemi erişimini, şifre çözmeyi ve format ayrıştırmayı kapsüller.
 
 ```java
 import com.groupdocs.metadata.Metadata;
@@ -148,9 +156,9 @@ public class MetadataExtractor {
 }
 ```
 
-### Arşiv yorumlarını ve giriş sayısını çıkarma
+## Arşiv yorumlarını ve giriş sayısını çıkarma
 
-Şimdi bir ZIP dosyasındaki yorumu alalım ve girişleri sayalım:
+`getRootPackageGeneric()` metodu, arşivi temsil eden genel kök paketi döndürür ve meta verilerine erişim sağlar. `getComment()` arşivin yorum dizesini alır ve `getTotalEntries()` arşivdeki toplam giriş sayısını verir.
 
 ```java
 import com.groupdocs.metadata.core.ZipRootPackage;
@@ -186,18 +194,18 @@ public class MetadataExtractor {
 }
 ```
 
-#### Anahtar noktalar
-- `getRootPackageGeneric()` ZIP arşivinin kök paketini alır, metadata'ya erişim için gereklidir.  
-- `getComment()` ZIP dosyasıyla ilişkili yorumları getirir—bağlam veya not gerektiren arşivler için faydalı bir özelliktir.  
-- `getTotalEntries()` arşivdeki tüm dosyaların sayısını verir, içeriğin kapsamını anlamak için kullanışlıdır.
+#### Önemli noktalar
+- `getRootPackageGeneric()` ZIP arşivinin kök paketini alır, meta verilere erişim için esastır.  
+- `getComment()` ZIP dosyasına bağlı yorumları getirir—bağlam veya not gerektiren arşivler için yararlı bir özelliktir.  
+- `getTotalEntries()` arşivdeki tüm dosyaların sayısını sağlar, içeriğin kapsamını anlamak için faydalıdır.
 
-### Dosyalar arasında yineleme
+## Dosyalar arasında gezinme
 
-`printFileInfo` yardımcı yöntemi (yukarıda gösterildi) her giriş için ayrıntılı bilgi yazdırır. Arşivdeki her dosyayı nasıl gezebileceğinizi ve ad, sıkıştırılmış boyut, sıkıştırma yöntemi, bayraklar ve zaman damgaları gibi özellikleri nasıl çıkarabileceğinizi gösterir.
+`printFileInfo` yardımcı metodu (yukarıda gösterildiği gibi) her giriş için ayrıntılı bilgi yazdırır. Arşivdeki her dosyayı nasıl dolaşabileceğinizi ve ad, sıkıştırılmış boyut, sıkıştırma yöntemi, bayraklar ve zaman damgaları gibi özellikleri nasıl çıkarabileceğinizi gösterir.
 
-### Şifre korumalı zip arşivlerini okuma
+## GroupDocs.Metadata kullanarak şifre korumalı zip arşivlerini nasıl okuyabilirsiniz?
 
-Eğer **şifre korumalı zip** dosyalarını okumanız gerekiyorsa, `Metadata` nesnesini oluştururken sadece şifreyi sağlayın:
+Şifre korumalı bir ZIP açmak için şifreyi `Metadata` yapıcısına (örneğin, `new Metadata(filePath, password)`) geçirin. Kütüphane arşivi anlık olarak şifre çözer ve ardından aynı yorum çıkarma mantığını ek kod değişikliği olmadan yeniden kullanabilirsiniz.
 
 ```java
 String password = "yourPassword";
@@ -206,63 +214,57 @@ try (Metadata metadata = new Metadata(inputZip, password)) {
 }
 ```
 
-GroupDocs.Metadata, arşivi anında şifre çözer ve aynı yorum çıkarma mantığını ek bir kod olmadan uygulamanıza izin verir.
-
 ## Pratik uygulamalar
 
-İşte zip metadata java çıkarımının öne çıktığı bazı gerçek dünya senaryoları:
-
-1. **Automated archiving systems** – Metadata'yı kullanarak arşivleri manuel inceleme olmadan otomatik olarak sınıflandırın ve etiketleyin.  
-2. **Backup verification** – Yedek ZIP'lerin içeriğini programlı olarak listeleyin ve doğrulayın, saklamadan önce bütünlüğü sağlayın.  
-3. **Content‑management platforms** – Arşiv detaylarını (yorumlar, giriş sayısı) son kullanıcılara dinamik olarak göstererek şeffaflığı ve güveni artırın.
+İşte zip meta verilerini Java’da çıkarmanın öne çıktığı bazı gerçek dünya senaryoları:
+1. **Otomatik arşivleme sistemleri** – Meta verileri kullanarak arşivleri manuel inceleme olmadan otomatik olarak sınıflandırın ve etiketleyin.  
+2. **Yedek doğrulama** – Yedek ZIP'lerin içeriğini programlı olarak listeleyin ve doğrulayın, saklamadan önce bütünlüğü sağlayın.  
+3. **İçerik‑yönetim platformları** – Arşiv detaylarını (yorumlar, giriş sayısı) son kullanıcılara dinamik olarak göstererek şeffaflığı ve güveni artırın.
 
 ## Performans değerlendirmeleri
 
-Birçok veya büyük ZIP dosyasından metadata çıkarırken şu ipuçlarını aklınızda tutun:
-
-- **Efficient memory use** – Nesneleri hızlıca serbest bırakın; try‑with‑resources bloğu zaten yardımcı olur.  
-- **Batch processing** – Bellek baskısını sınırlamak için arşivleri gruplar halinde işleyin.  
-- **Threading** – Java’nın `ExecutorService`'ini kullanarak çıkarımı birden fazla arşivde paralelleştirin, çok çekirdekli makinelerde 3 katına kadar hız artışı elde edin.
+Birçok veya büyük ZIP dosyasından meta veri çıkarırken şu ipuçlarını aklınızda tutun:
+- **Verimli bellek kullanımı** – Nesneleri hızlıca serbest bırakın; try‑with‑resources bloğu zaten yardımcı olur.  
+- **Toplu işleme** – Bellek baskısını sınırlamak için arşivleri gruplar halinde işleyin.  
+- **İş parçacığı** – Java’nın `ExecutorService`'ini kullanarak birden fazla arşivde çıkarma işlemini paralelleştirin, çok çekirdekli makinelerde 3 katına kadar hız artışı elde edin.
 
 ## Yaygın sorunlar ve çözümler
-- **Empty comment returned** – ZIP'in gerçekten bir yorum içerdiğinden emin olun; bazı araçlar varsayılan olarak yorum eklemez.  
-- **Unsupported encoding** – Örnek `cp866` kullanıyor; karakter setini arşivinizin kodlamasına (ör. UTF‑8) göre ayarlayın.  
-- **Large archives cause OutOfMemoryError** – JVM yığın boyutunu artırın veya dosyaları akış modunda işleyin.  
-- **Password‑protected ZIP fails** – Sağlanan şifrenin doğru olduğunu ve arşivin desteklenen bir şifreleme yöntemi kullandığını doğrulayın.
+- **Boş yorum döndü** – ZIP'in gerçekten bir yorum içerdiğinden emin olun; bazı araçlar varsayılan olarak yorum eklemez.  
+- **Desteklenmeyen kodlama** – Örnek `cp866` kullanıyor; arşivinizin kodlamasına (ör. UTF‑8) uygun karakter setini ayarlayın.  
+- **Büyük arşivler OutOfMemoryError oluşturur** – JVM yığın boyutunu artırın veya dosyaları akış modunda işleyin.  
+- **Şifre korumalı ZIP başarısız** – Sağlanan şifrenin doğru olduğundan ve arşivin desteklenen bir şifreleme yöntemi kullandığından emin olun.
 
 ## SSS bölümü
 
-**Q: ZIP metadata çıkarımının temel amacı nedir?**  
-A: ZIP metadata çıkarımı, dosya arşivlerinin yönetimini ve organizasyonunu manuel inceleme olmadan otomatikleştirir, zaman tasarrufu sağlar ve hataları azaltır.
+**S: ZIP meta verilerini çıkarmanın temel amacı nedir?**  
+C: ZIP meta verilerini çıkarmak, dosya arşivlerinin yönetimini ve organizasyonunu manuel inceleme olmadan otomatikleştirir, zaman tasarrufu sağlar ve hataları azaltır.
 
-**Q: GroupDocs.Metadata kullanarak diğer arşiv formatlarından metadata çıkarabilir miyim?**  
-A: Evet, kütüphane RAR, 7z, TAR ve GZIP'i de destekler, çeşitli sıkıştırma tipleri için birleşik bir API sunar.
+**S: GroupDocs.Metadata kullanarak diğer arşiv formatlarından meta veri çıkarabilir miyim?**  
+C: Evet, kütüphane ayrıca RAR, 7z, TAR ve GZIP formatlarını da destekler, çeşitli sıkıştırma türleri için birleşik bir API sunar.
 
-**Q: GroupDocs.Metadata ile büyük ZIP dosyalarını verimli bir şekilde nasıl yönetebilirim?**  
-A: Dosyaları gruplar halinde işleyin, gerekirse JVM yığınını artırın ve `ExecutorService` kullanarak çıkarımları paralel iş parçacıklarında çalıştırın.
+**S: GroupDocs.Metadata ile büyük ZIP dosyalarını verimli bir şekilde nasıl yönetirim?**  
+C: Dosyaları toplu olarak işleyin, gerekirse JVM yığınını artırın ve `ExecutorService`'i kullanarak çıkarma işlemlerini paralel iş parçacıklarında çalıştırın.
 
 ## Sıkça sorulan sorular
 
-**Q: Bu kodu üretimde çalıştırmak için ticari bir lisansa ihtiyacım var mı?**  
-A: Evet, üretim dağıtımları için geçerli bir GroupDocs.Metadata lisansı gereklidir. Değerlendirme için ücretsiz bir deneme sürümü mevcuttur.
+**S: Bu kodu üretimde çalıştırmak için ticari bir lisansa ihtiyacım var mı?**  
+C: Evet, üretim dağıtımları için geçerli bir GroupDocs.Metadata lisansı gereklidir. Değerlendirme için ücretsiz bir deneme mevcuttur.
 
-**Q: Şifre korumalı ZIP arşivlerini okumak mümkün mü?**  
-A: GroupDocs.Metadata, API aracılığıyla doğru şifreyi sağladığınızda şifre korumalı arşivleri açabilir.
+**S: Şifre korumalı ZIP arşivlerini okumak mümkün mü?**  
+C: GroupDocs.Metadata, API üzerinden doğru şifreyi sağladığınızda şifre korumalı arşivleri açabilir.
 
-**Q: Hangi Java sürümleri destekleniyor?**  
-A: Kütüphane Java 8 ve daha yeni sürümlerle çalışır, Java 11, 17 ve sonraki sürümler dahil.
+**S: Hangi Java sürümleri destekleniyor?**  
+C: Kütüphane Java 8 ve daha yeni sürümlerle çalışır, Java 11, 17 ve sonraki sürümler dahil.
 
-**Q: Tüm dosyaları yinelemek yerine yalnızca belirli dosya girişlerini çıkarabilir miyim?**  
-A: Evet—`getFiles()` tarafından döndürülen koleksiyonu dosya adı, uzantı veya özel koşullara göre filtreleyebilirsiniz.
+**S: Tüm dosyaları dolaşmak yerine sadece belirli dosya girişlerini çıkarabilir miyim?**  
+C: Evet—`getFiles()` tarafından döndürülen koleksiyonu dosya adı, uzantı veya özel koşullara göre filtreleyebilirsiniz.
 
----
-
-**Son Güncelleme:** 2026-10-01  
+**Son Güncelleme:** 2026-12-11  
 **Test Edilen:** GroupDocs.Metadata 24.12 for Java  
 **Yazar:** GroupDocs
 
-## İlgili Öğreticiler
+## İlgili öğreticiler
 
 - [Kullanıcı Yorumlarını Kaldırma Zip Arşivleri Groupdocs Metadata Java](/metadata/java/archive-formats/remove-user-comments-zip-archives-groupdocs-metadata-java/)
-- [Zip Arşivi Yorumlarını Güncelleme Groupdocs Metadata Java](/metadata/java/archive-formats/update-zip-archive-comments-groupdocs-metadata-java/)
-- [Tar Metadata Çıkarma Groupdocs Java Kılavuzu](/metadata/java/archive-formats/extract-tar-metadata-groupdocs-java-guide/)
+- [Zip Arşiv Yorumlarını Güncelleme Groupdocs Metadata Java](/metadata/java/archive-formats/update-zip-archive-comments-groupdocs-metadata-java/)
+- [Tar Meta Verilerini Çıkarma Groupdocs Java Rehberi](/metadata/java/archive-formats/extract-tar-metadata-groupdocs-java-guide/)

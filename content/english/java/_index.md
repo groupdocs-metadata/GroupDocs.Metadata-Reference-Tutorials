@@ -1,29 +1,29 @@
 ---
-date: 2026-09-16
-description: Learn how to extract metadata, remove JPEG metadata, read EXIF data Java,
-  and how to load document using GroupDocs.Metadata for Java. Comprehensive tutorials
-  and examples.
+date: 2026-12-16
+description: Learn how to remove JPEG metadata, extract PDF metadata, read EXIF data
+  in Java, and load documents using GroupDocs.Metadata for Java. Detailed tutorials,
+  code‑free explanations, and real‑world use cases.
 is_root: true
 keywords:
-- how to extract metadata
-- how to read exif
 - remove jpeg metadata
-- read exif data java
-lastmod: 2026-09-16
+- extract pdf metadata
+- remove all metadata
+- read exif java
+- load document metadata
+lastmod: 2026-12-16
 linktitle: GroupDocs.Metadata for Java Tutorials
-og_description: Discover how to extract metadata, read EXIF data, and remove JPEG
-  metadata in Java using GroupDocs.Metadata. Step‑by‑step tutorials for every file
-  type.
-og_image_alt: Guide to extracting metadata in Java with GroupDocs.Metadata
-og_title: How to extract metadata with GroupDocs.Metadata for Java – tutorials & examples
+og_description: Remove JPEG metadata with GroupDocs.Metadata for Java – learn how
+  to extract, read EXIF, and strip metadata from images and documents efficiently
+  in just a few lines of code.
+og_image_alt: Guide to removing JPEG metadata in Java using GroupDocs.Metadata
+og_title: Remove JPEG metadata with GroupDocs.Metadata for Java
 schemas:
 - author: GroupDocs
-  dateModified: '2026-09-16'
-  description: Learn how to extract metadata, remove JPEG metadata, read EXIF data
-    Java, and how to load document using GroupDocs.Metadata for Java. Comprehensive
-    tutorials and examples.
-  headline: How to extract metadata with GroupDocs.Metadata for Java – tutorials &
-    examples
+  dateModified: '2026-12-16'
+  description: Learn how to remove JPEG metadata, extract PDF metadata, read EXIF
+    data in Java, and load documents using GroupDocs.Metadata for Java. Detailed tutorials,
+    code‑free explanations, and real‑world use cases.
+  headline: Remove JPEG metadata with GroupDocs.Metadata for Java
   type: TechArticle
 - questions:
   - answer: Yes. Pass the password to the `Metadata` constructor; the library decrypts
@@ -36,7 +36,7 @@ schemas:
       the file; this strips every supported metadata block while preserving the original
       content.
     question: How do I remove all metadata from a document in a single call?
-  - answer: The library can safely process files up to **2 GB**; larger files are
+  - answer: The library can safely process files up to **2 GB**; larger files are
       handled via streaming APIs that avoid full in‑memory loading.
     question: What is the maximum file size the library can process?
   - answer: '`MetadataSearch` provides functionality to search metadata across multiple
@@ -60,11 +60,11 @@ weight: 10
 
 # How to extract metadata with GroupDocs.Metadata for Java – tutorials & examples
 
-In modern Java applications, **how to extract metadata** from files is a daily requirement for compliance, search, and data enrichment. This guide shows you exactly how to extract metadata, read EXIF data, and remove JPEG metadata using GroupDocs.Metadata for Java. You’ll also learn how to load documents from disks, streams, or URLs, so you can integrate metadata handling into any workflow.
+In modern Java applications, **remove JPEG metadata** is a frequent requirement for privacy, compliance, and digital‑asset management. This guide shows you exactly how to extract metadata, read EXIF data, and remove JPEG metadata using GroupDocs.Metadata for Java. You’ll also learn how to load documents from disks, streams, or URLs, so you can integrate metadata handling into any workflow.
+
+`Metadata` is the core class in GroupDocs.Metadata for Java that represents a file’s metadata container and provides access to its property collections.
 
 ## Quick answers
-`Metadata` is the main class that represents a file's metadata and provides access to its property collections. `Exif` is a class that exposes EXIF tags such as camera model, exposure time, and GPS data. `removeAll()` removes all metadata entries from the current file, effectively stripping it clean.
-
 - **What is the first step to extract metadata?** Load the file into a `Metadata` object, then query the desired property collection.  
 - **Can I read EXIF data from a JPEG in Java?** Yes – GroupDocs.Metadata provides a dedicated `Exif` class for that purpose.  
 - **How do I remove JPEG metadata for privacy?** Call `metadata.removeAll()` on the JPEG’s EXIF collection and save the file.  
@@ -72,10 +72,10 @@ In modern Java applications, **how to extract metadata** from files is a daily r
 - **Which Java versions are supported?** Java 8 through Java 21 are fully supported by the latest library release.  
 
 ## What is metadata extraction?
-Metadata extraction is the process of reading embedded information—such as author, creation date, camera settings, or custom tags—from a file without altering its primary content. It enables you to index, search, and enforce policies on digital assets programmatically efficiently.
+Metadata extraction is the process of reading embedded information—such as author, creation date, camera settings, or custom tags—from a file without altering its primary content. It enables you to index, search, and enforce policies on digital assets programmatically efficiently. This technique is essential for compliance and media management.
 
 ## Why use GroupDocs.Metadata for Java?
-GroupDocs.Metadata supports **150+ file formats** (including PDF, DOCX, JPEG, PNG, MP3, MP4, ZIP, DWG, EPUB, and many more) and can process files up to **2 GB** without loading the entire document into memory. The library provides a unified API that abstracts format‑specific quirks, letting you write a single code path for all supported types.
+You should use GroupDocs.Metadata for Java because it provides a single, high‑performance API that handles over 150 file formats and processes files up to 2 GB without loading the entire document into memory. The SDK supports **150+ formats** and can extract **500+ distinct metadata properties** per file, giving you a unified way to work with PDFs, images, audio, video, archives, CAD drawings, e‑books, and more.
 
 ## How to extract metadata – GroupDocs.Metadata for Java tutorials
 Load the target file into a `Metadata` object, select the appropriate property collection (e.g., `Exif`, `Xmp`, `Iptc`), and read the values you need. This pattern works for every format supported by the SDK and requires only two lines of code to retrieve a property value.
@@ -130,6 +130,9 @@ Master sophisticated metadata operations with GroupDocs.Metadata for Java. Searc
 ### [Licensing & Configuration](./licensing-configuration/)
 Learn proper licensing and configuration for GroupDocs.Metadata for Java. Set up license files, implement metered licensing, and configure the library for optimal performance in both development and production environments.
 
+## How to remove JPEG metadata?
+Load the target JPEG with `new Metadata("image.jpg")`, call `metadata.getExif().removeAll()` (or simply `metadata.removeAll()` to strip every supported block), and then invoke `metadata.save("clean.jpg")`. This three‑step flow removes all EXIF, XMP, and IPTC information while preserving the visual content, making the image safe for public distribution.
+
 ## Common use cases
 - **Compliance auditing** – extract creation dates and author information to verify document provenance.  
 - **Digital asset management** – read EXIF data from photos to generate searchable catalogs.  
@@ -155,11 +158,11 @@ A: `MetadataSearch` provides functionality to search metadata across multiple fi
 
 ---
 
-**Last Updated:** 2026-09-16  
+**Last Updated:** 2026-12-16  
 **Tested With:** GroupDocs.Metadata for Java latest release  
 **Author:** GroupDocs
 
-## Related Tutorials
+## Related tutorials
 
 - [How to extract EXIF from JPEG using GroupDocs.Metadata (Java)](/metadata/java/image-formats/groupdocs-metadata-java-makernote-extraction/)
 - [How to Remove EXIF Metadata from JPEGs Using GroupDocs.Metadata for Java: A Comprehensive Guide](/metadata/java/metadata-standards/remove-exif-metadata-jpeg-groupdocs-java/)

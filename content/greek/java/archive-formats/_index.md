@@ -1,8 +1,8 @@
 ---
-date: 2026-10-17
-description: Πώς να διαβάσετε τα μεταδεδομένα RAR σε Java χρησιμοποιώντας το GroupDocs.Metadata.
-  Ο οδηγός βήμα‑βήμα καλύπτει password‑protected archives, streaming performance,
-  και common pitfalls.
+date: 2026-12-27
+description: Μάθετε πώς να διαβάσετε μεταδεδομένα RAR σε Java χρησιμοποιώντας το GroupDocs.Metadata.
+  Αυτός ο οδηγός βήμα‑βήμα καλύπτει password‑protected archives, streaming performance,
+  και κοινά προβλήματα για γρήγορη, low‑memory extraction.
 images:
 - /java/archive-formats/og-image.png
 keywords:
@@ -10,37 +10,41 @@ keywords:
 - groupdocs metadata java
 - extract rar metadata java
 - rar archive metadata
-lastmod: 2026-10-17
-og_description: Πώς να διαβάσετε τα μεταδεδομένα RAR σε Java με το GroupDocs.Metadata.
-  Αυτός ο οδηγός σας δείχνει πώς να εξάγετε header information, να διαχειριστείτε
-  password‑protected archives και να επεξεργαστείτε large files αποδοτικά—όλα σε λιγότερο
-  από 200 ms για τυπικά αρχεία.
+lastmod: 2026-12-27
+og_description: Πώς να διαβάσετε μεταδεδομένα RAR σε Java με το GroupDocs.Metadata.
+  Ο οδηγός σας δείχνει πώς να εξάγετε header information, να διαχειριστείτε password‑protected
+  archives, και να επεξεργαστείτε large files αποδοτικά—όλα σε λιγότερο από 200 ms
+  για typical archives.
 og_image_alt: Guide showing Java code extracting metadata from RAR archives with GroupDocs.Metadata
-og_title: Πώς να διαβάσετε τα μεταδεδομένα RAR σε Java με το GroupDocs.Metadata
+og_title: Πώς να διαβάσετε μεταδεδομένα RAR σε Java με το GroupDocs.Metadata
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-17'
-  description: How to read RAR metadata in Java using GroupDocs.Metadata. Step‑by‑step
-    guide covers password‑protected archives, streaming performance, and common pitfalls.
+  dateModified: '2026-12-27'
+  description: Learn how to read RAR metadata in Java using GroupDocs.Metadata. This
+    step‑by‑step guide covers password‑protected archives, streaming performance,
+    and common pitfalls for fast, low‑memory extraction.
   headline: How to read RAR metadata in Java with GroupDocs.Metadata
   type: TechArticle
-- description: How to read RAR metadata in Java using GroupDocs.Metadata. Step‑by‑step
-    guide covers password‑protected archives, streaming performance, and common pitfalls.
+- description: Learn how to read RAR metadata in Java using GroupDocs.Metadata. This
+    step‑by‑step guide covers password‑protected archives, streaming performance,
+    and common pitfalls for fast, low‑memory extraction.
   name: How to read RAR metadata in Java with GroupDocs.Metadata
   steps:
-  - name: '**Speed:** Reads metadata from up to 50 + archive formats in under 200 ms
+  - name: '**Speed:** Reads metadata from over 50 archive formats in under 200 ms
       for a 500‑entry RAR file on a typical server.'
-    text: '**Speed:** Reads metadata from up to 50 + archive formats in under 200 ms
+    text: '**Speed:** Reads metadata from over 50 archive formats in under 200 ms
       for a 500‑entry RAR file on a typical server.'
-  - name: '**Memory efficiency:** Uses a streaming architecture that never loads more
-      than 4 MB of the archive into RAM, regardless of total file size.'
-    text: '**Memory efficiency:** Uses a streaming architecture that never loads more
-      than 4 MB of the archive into RAM, regardless of total file size.'
-  - name: '**Reliability:** Handles corrupted or password‑protected archives with
-      built‑in exceptions, reducing crash rates by > 95 % compared with manual parsing.'
-    text: '**Reliability:** Handles corrupted or password‑protected archives with
-      built‑in exceptions, reducing crash rates by > 95 % compared with manual parsing.'
-    type: HowTo
+  - name: '**Memory efficiency:** Streams data using a maximum 4 MB buffer, regardless
+      of total archive size, keeping RAM usage under 5 MB even for multi‑gigabyte
+      files.'
+    text: '**Memory efficiency:** Streams data using a maximum 4 MB buffer, regardless
+      of total archive size, keeping RAM usage under 5 MB even for multi‑gigabyte
+      files.'
+  - name: '**Reliability:** Built‑in handling of corrupted or password‑protected archives
+      reduces crash rates by more than 95 % compared with manual parsing.'
+    text: '**Reliability:** Built‑in handling of corrupted or password‑protected archives
+      reduces crash rates by more than 95 % compared with manual parsing.'
+  type: HowTo
 - questions:
   - answer: Yes. Pass the password to the `Archive` constructor; GroupDocs.Metadata
       will decrypt the header and return the metadata.
@@ -64,7 +68,7 @@ tags:
 - groupdocs.metadata
 - java archive processing
 - rar metadata extraction
-title: Πώς να διαβάσετε τα μεταδεδομένα RAR σε Java με το GroupDocs.Metadata
+title: Πώς να διαβάσετε μεταδεδομένα RAR σε Java με το GroupDocs.Metadata
 type: docs
 url: /el/java/archive-formats/
 weight: 9
@@ -72,86 +76,85 @@ weight: 9
 
 # Πώς να διαβάσετε μεταδεδομένα RAR σε Java με το GroupDocs.Metadata
 
-Αν χρειάζεστε να **διαβάσετε μεταδεδομένα RAR σε Java** γρήγορα, αξιόπιστα και χωρίς να φορτώνετε ολόκληρο το αρχείο στην μνήμη, βρήκατε το σωστό tutorial. Σε αυτόν τον οδηγό θα ανακαλύψετε πώς το GroupDocs.Metadata για Java διαβάζει τις πληροφορίες κεφαλίδας, διαχειρίζεται αρχεία προστατευμένα με κωδικό πρόσβασης και κλιμακώνεται σε αρχεία πολλαπλών gigabyte — όλα ενώ διατηρείτε τον κώδικά σας καθαρό και συντηρήσιμο.
+Αν χρειάζεστε **ανάγνωση μεταδεδομένων RAR σε Java** γρήγορα, αξιόπιστα και χωρίς να φορτώνετε ολόκληρο το αρχείο στην μνήμη, βρεθήκατε στο σωστό tutorial. Σε αυτόν τον οδηγό θα ανακαλύψετε πώς το GroupDocs.Metadata για Java διαβάζει τις πληροφορίες κεφαλίδας, διαχειρίζεται αρχεία προστατευμένα με κωδικό πρόσβασης και κλιμακώνεται σε αρχεία πολλαπλών gigabyte — ενώ διατηρεί τον κώδικά σας καθαρό και συντηρήσιμο.
 
 ## Γρήγορες απαντήσεις
-- **Ποια βιβλιοθήκη διαχειρίζεται τα μεταδεδομένα RAR σε Java;** GroupDocs.Metadata for Java.  
-- **Χρειάζομαι άδεια για να εκτελέσω τα παραδείγματα;** Μια προσωρινή άδεια αξιολόγησης λειτουργεί για δοκιμές· απαιτείται πλήρης άδεια για παραγωγικές αναπτύξεις.  
-- **Ποιες εκδόσεις της Java υποστηρίζονται;** Java 8 μέχρι 17 (LTS) είναι πλήρως συμβατές.  
-- **Μπορώ να διαβάσω αρχεία RAR προστατευμένα με κωδικό;** Ναι—απλώς παρέχετε τον κωδικό όταν δημιουργείτε το αντικείμενο του αρχείου.  
-- **Υπάρχει επίπτωση στην απόδοση για μεγάλα αρχεία;** Η εξαγωγή γίνεται με ροή, έτσι η χρήση μνήμης παραμένει χαμηλή ακόμη και για αρχεία μεγέθους gigabyte.
+- **What library handles RAR metadata in Java?** GroupDocs.Metadata for Java.  
+- **Do I need a license to run the examples?** A temporary evaluation license works for testing; a full license is required for production deployments.  
+- **Which Java versions are supported?** Java 8 through 17 (LTS) are fully compatible.  
+- **Can I read password‑protected RAR files?** Yes—simply provide the password when constructing the archive object.  
+- **Is there a performance impact on large archives?** Extraction is streamed, so memory usage stays low even for gigabyte‑size files.  
 
-## Τι σημαίνει η ανάγνωση RAR;
-**How to read RAR** σημαίνει την προγραμματιστική ανάκτηση των περιγραφικών πληροφοριών που αποθηκεύονται μέσα σε ένα αρχείο RAR—ονόματα αρχείων, μεγέθη, χρονικές σήμανσεις, σχόλια και προσαρμοσμένες ιδιότητες—χωρίς αποσυμπίεση του περιεχομένου του αρχείου. Αυτή η λειτουργία είναι ουσιώδης για την ευρετηρίαση, την αναζήτηση και τη δημιουργία αρχείων ελέγχου. Τα εξαγόμενα δεδομένα μπορούν στη συνέχεια να ευρετηριαστούν, να εμφανιστούν σε UI στοιχεία ή να χρησιμοποιηθούν για αναφορές συμμόρφωσης χωρίς το βάρος της πλήρους εξαγωγής.
+## Τι είναι η ανάγνωση μεταδεδομένων RAR;
+Η ανάγνωση μεταδεδομένων RAR σημαίνει την προγραμματιστική ανάκτηση των περιγραφικών πληροφοριών που αποθηκεύονται μέσα σε ένα αρχείο RAR — ονόματα αρχείων, μεγέθη, χρονικές σήμανσεις, σχόλια και προσαρμοσμένες ιδιότητες — χωρίς αποσυμπίεση του περιεχομένου του αρχείου. Αυτή η λειτουργία είναι απαραίτητη για την ευρετηρίαση, την αναζήτηση και τη δημιουργία καταγραφής ελέγχου. Τα εξαγόμενα δεδομένα μπορούν στη συνέχεια να ευρετηριαστούν, να εμφανιστούν σε UI στοιχεία ή να χρησιμοποιηθούν για αναφορές συμμόρφωσης χωρίς το κόστος πλήρους εξαγωγής.
 
 ## Γιατί να χρησιμοποιήσετε το GroupDocs.Metadata για Java για την ανάγνωση μεταδεδομένων RAR;
-Η ανάγνωση μεταδεδομένων απευθείας από την κεφαλίδα του αρχείου αποφεύγει το κόστος αποσυμπίεσης κάθε αρχείου, μειώνοντας δραστικά το χρόνο επεξεργασίας και την κατανάλωση μνήμης. Αυτή η προσέγγιση εξασφαλίζει επίσης ότι προσπελάζονται μόνο οι απαραίτητες πληροφορίες, καθιστώντας την ιδανική για ευρετηρίαση μεγάλης κλίμακας και σενάρια ελέγχου όπου η απόδοση και η αποδοτικότητα πόρων είναι κρίσιμες.
+Το GroupDocs.Metadata διαβάζει τις κεφαλίδες των αρχείων απευθείας, εξαλείφοντας την ανάγκη αποσυμπίεσης κάθε αρχείου. Με την πρόσβαση μόνο στον κεντρικό κατάλογο, η βιβλιοθήκη μπορεί να συγκεντρώσει γρήγορα πληροφορίες διατηρώντας τη χρήση μνήμης στο ελάχιστο. Αυτή η προσέγγιση προσφέρει τρία ποσοτικοποιημένα οφέλη για τυπικά φορτία εργασίας και μεγάλα αρχεία:
 
-Το GroupDocs.Metadata επεξεργάζεται τις κεφαλίδες των αρχείων απευθείας, προσφέροντας τρία ποσοτικοποιημένα οφέλη:
+1. **Speed:** Reads metadata from over 50 archive formats in under 200 ms for a 500‑entry RAR file on a typical server.  
+2. **Memory efficiency:** Streams data using a maximum 4 MB buffer, regardless of total archive size, keeping RAM usage under 5 MB even for multi‑gigabyte files.  
+3. **Reliability:** Built‑in handling of corrupted or password‑protected archives reduces crash rates by more than 95 % compared with manual parsing.  
 
-1. **Ταχύτητα:** Διαβάζει μεταδεδομένα από πάνω από 50 + μορφές αρχείων σε λιγότερο από 200 ms για ένα αρχείο RAR με 500 καταχωρήσεις σε έναν τυπικό διακομιστή.  
-2. **Αποδοτικότητα μνήμης:** Χρησιμοποιεί αρχιτεκτονική ροής που ποτέ δεν φορτώνει πάνω από 4 MB του αρχείου στη μνήμη RAM, ανεξάρτητα από το συνολικό μέγεθος του αρχείου.  
-3. **Αξιοπιστία:** Διαχειρίζεται κατεστραμμένα ή προστατευμένα με κωδικό αρχεία με ενσωματωμένες εξαιρέσεις, μειώνοντας τα ποσοστά καταρρεύσεων κατά > 95 % σε σύγκριση με την χειροκίνητη ανάλυση.
-
-## Πώς να διαβάσετε αρχεία RAR προστατευμένα με κωδικό χρησιμοποιώντας το GroupDocs.Metadata για Java
-
-Φορτώστε το προστατευμένο αρχείο RAR δημιουργώντας το αντικείμενο `Archive` με τον κωδικό πρόσβασης, στη συνέχεια απαριθμήστε τις καταχωρήσεις του για να ανακτήσετε μεταδεδομένα όπως το όνομα αρχείου, το μέγεθος και την ημερομηνία δημιουργίας. Επειδή το API λειτουργεί με ροές, δεν χρειάζεται ποτέ να εξάγετε ολόκληρο το αρχείο στη μνήμη, διατηρώντας τη λειτουργία γρήγορη ακόμη και για μεγάλα αρχεία προστατευμένα με κωδικό.
+## Πώς να διαβάσετε αρχεία RAR προστατευμένα με κωδικό πρόσβασης χρησιμοποιώντας το GroupDocs.Metadata για Java;
+`Archive` is the primary class that represents a RAR archive and provides methods to access its entries.  
+Load your protected RAR file by constructing the `Archive` object with the password, then enumerate its entries to retrieve metadata such as file name, size, and creation time. Because the API works with streams, you never need to extract the whole archive into memory, keeping the operation fast even for large, password‑protected files.
 
 ## Προαπαιτούμενα
-- Java Development Kit (JDK) 8 ή νεότερο εγκατεστημένο.  
-- Maven ή Gradle για διαχείριση εξαρτήσεων.  
-- Έγκυρη άδεια GroupDocs.Metadata για Java (προσωρινή άδεια για δοκιμές).  
-- Δείγμα αρχεία RAR για πειραματισμό (μπορείτε να τα δημιουργήσετε με οποιοδήποτε εργαλείο συμπίεσης).
+- Java Development Kit (JDK) 8 or newer installed.  
+- Maven or Gradle for dependency management.  
+- A valid GroupDocs.Metadata for Java license (temporary license for testing).  
+- Sample RAR files to experiment with (you can create them with any archiving tool).
 
 ## Οδηγός βήμα‑βήμα για την ανάγνωση μεταδεδομένων RAR σε Java
 
 ### Πώς λειτουργεί η διαδικασία εξαγωγής;
-Η διαδικασία εξαγωγής αποτελείται από τρία απλά βήματα: άνοιγμα του αρχείου, απαρίθμηση των καταχωρήσεων του και ανάγνωση των ιδιοτήτων μεταδεδομένων κάθε καταχώρησης. Δημιουργείτε μια παρουσία `Archive`, προαιρετικά περνάτε έναν κωδικό πρόσβασης, καλείτε `getEntries()` για να λάβετε μια συλλογή αντικειμένων `ArchiveEntry`, και στη συνέχεια διαβάζετε ιδιότητες όπως `getFileName()`, `getSize()` και `getCreationTime()`. Η βιβλιοθήκη επιστρέφει `null` για οποιαδήποτε ιδιότητα δεν υπάρχει στην συγκεκριμένη έκδοση RAR, επομένως ελέγχετε πάντα για `null` πριν τη χρήση.
+Load the archive, request its entry collection, and read each entry’s metadata properties. The library reads the central directory on demand, so you only pay for the information you need. This approach avoids loading file data and keeps processing time proportional to the number of entries, not the total file size.
 
 ### Ποιες κλάσεις και μέθοδοι εμπλέκονται;
-Η κλάση `Archive` είναι το σημείο εισόδου που αντιπροσωπεύει ένα αρχείο RAR στον δίσκο ή σε μια ροή. Η `ArchiveEntry` αντιπροσωπεύει ένα μεμονωμένο αρχείο μέσα στο αρχείο και εκθέτει getters μεταδεδομένων. Η `ArchiveOptions` σας επιτρέπει να ρυθμίσετε λεπτομερώς τις ρυθμίσεις των buffer ροής και τη συμπεριφορά διαχείρισης σφαλμάτων. Μαζί παρέχουν ένα API χαμηλού κόστους, ασφαλές για νήματα, για την ανάγνωση κεφαλίδων RAR.
+`ArchiveEntry` represents a single file inside the archive and exposes getters for its metadata.  
+`ArchiveOptions` allows configuration of streaming buffers and error‑handling behavior for the `Archive` instance. Together they provide a low‑overhead, thread‑safe API for reading RAR headers.
 
-### Πώς να διαχειριστείτε μεγάλα αρχεία αποδοτικά;
-Επεξεργαστείτε τις καταχωρήσεις σε βρόχο ροής αντί να τις φορτώσετε σε λίστα. Η βιβλιοθήκη διαβάζει την κεφαλίδα κάθε καταχώρησης κατά απαίτηση, έτσι η κατανάλωση μνήμης παραμένει σταθερή ανεξάρτητα από το μέγεθος του αρχείου. Για αρχεία πολλαπλών gigabyte, αυξήστε το εσωτερικό buffer μέσω `ArchiveOptions.setBufferSize()` (π.χ., 8 MB) και εξετάστε την παράλληλη επεξεργασία ανεξάρτητων παρτίδων σε πολυπύρηνους επεξεργαστές για βελτίωση της απόδοσης.
+### Πώς να διαχειριστείτε μεγάλα αρχεία αποθήκευσης αποδοτικά;
+Process entries in a streamed loop instead of loading them into a list. The library reads each entry header on demand, so memory consumption stays constant regardless of archive size. For multi‑gigabyte archives, increase the internal buffer via `ArchiveOptions.setBufferSize(8_000_000)` (8 MB) and consider parallel processing of independent batches on multi‑core CPUs to improve throughput.
 
-### Πώς να διαβάσετε αρχεία RAR προστατευμένα με κωδικό;
-Περάστε τη συμβολοσειρά κωδικού πρόσβασης στον κατασκευαστή `Archive`: `new Archive("file.rar", "myPassword")`. Η βιβλιοθήκη αποκρυπτογραφεί την κεφαλίδα άμεσα και στη συνέχεια συμπεριφέρεται ακριβώς όπως ένα μη προστατευμένο αρχείο. Εάν ο κωδικός είναι λανθασμένος, ρίχνεται `InvalidPasswordException`, το οποίο μπορείτε να πιάσετε και να αναφέρετε στον χρήστη.
+### Πώς να διαβάσετε αρχεία RAR προστατευμένα με κωδικό πρόσβασης;
+Pass the password string to the `Archive` constructor: `new Archive("file.rar", "myPassword")`. The library decrypts the header on the fly and then behaves exactly like a non‑protected archive. If the password is wrong, an `InvalidPasswordException` is thrown, which you can catch and report to the user.
 
 ### Πώς να διαβάσετε μεταδεδομένα χωρίς εξαγωγή αρχείων;
-Το API διαβάζει μόνο τον κεντρικό κατάλογο του αρχείου. Δεν γίνεται φούσκωμα δεδομένων αρχείων, έτσι μπορείτε να ανακτήσετε ονόματα, μεγέθη, χρονικές σήμανσεις και σχόλια αμέσως. Αυτό το καθιστά ιδανικό για σενάρια όπως η δημιουργία ευρετηρίου αναζήτησης περιεχομένου αρχείων ή η παραγωγή αρχείων ελέγχου.
+The API reads only the archive’s central directory. No file data is inflated, so you can retrieve names, sizes, timestamps, and comments instantly. This makes it perfect for scenarios such as building a searchable index of archive contents or generating audit logs.
 
-## Συχνά προβλήματα και λύσεις
+## Συνηθισμένα προβλήματα και λύσεις
 | Πρόβλημα | Προτεινόμενη διόρθωση |
-|-------|-----------------|
-| **Corrupted archive exception** | Πιάστε `CorruptedArchiveException`, καταγράψτε το όνομα του αρχείου και προαιρετικά παραλείψτε στην επόμενη καταχώρηση. |
-| **Incorrect password** | Επαληθεύστε τη συμβολοσειρά κωδικού, βεβαιωθείτε ότι περνιέται στον κατασκευαστή `Archive`, και χειριστείτε το `InvalidPasswordException`. |
+|----------|-----------------------|
+| **Corrupted archive exception** | Πιάνετε το `CorruptedArchiveException`, καταγράψτε το όνομα του αρχείου και, προαιρετικά, παραλείψτε στην επόμενη καταχώρηση. |
+| **Incorrect password** | Επαληθεύστε το κείμενο του κωδικού πρόσβασης, βεβαιωθείτε ότι περνιέται στον κατασκευαστή `Archive`, και διαχειριστείτε το `InvalidPasswordException`. |
 | **Large archive slows down** | Επεξεργαστείτε τις καταχωρήσεις με ροή και αποφύγετε τη φόρτωση ολόκληρου του αρχείου στη μνήμη. |
-| **Missing metadata fields** | Δεν αποθηκεύει κάθε έκδοση RAR όλες τις ιδιότητες· ελέγχετε πάντα για `null` πριν χρησιμοποιήσετε ένα πεδίο. |
+| **Missing metadata fields** | Δεν αποθηκεύουν όλες οι εκδόσεις RAR κάθε ιδιότητα· ελέγχετε πάντα για `null` πριν χρησιμοποιήσετε ένα πεδίο. |
 
 ## Συχνές ερωτήσεις
 
 **Q: Μπορώ να εξάγω μεταδεδομένα από κρυπτογραφημένα αρχεία RAR;**  
-A: Ναι. Περνάτε τον κωδικό στον κατασκευαστή `Archive`; το GroupDocs.Metadata θα αποκρυπτογραφήσει την κεφαλίδα και θα επιστρέψει τα μεταδεδομένα.
+A: Ναι. Περνάτε τον κωδικό πρόσβασης στον κατασκευαστή `Archive`; το GroupDocs.Metadata θα αποκρυπτογραφήσει την κεφαλίδα και θα επιστρέψει τα μεταδεδομένα.
 
 **Q: Υπάρχει όριο στον αριθμό των αρχείων μέσα σε ένα αρχείο RAR;**  
-A: Δεν υπάρχει σκληρό όριο. Η βιβλιοθήκη επεξεργάζεται τις καταχωρήσεις διαδοχικά, έτσι ακόμη και αρχεία με χιλιάδες αρχεία διαχειρίζονται αποδοτικά.
+A: Δεν υπάρχει σκληρό όριο. Η βιβλιοθήκη επεξεργάζεται τις καταχωρήσεις διαδοχικά, οπότε ακόμη και αρχεία με χιλιάδες αρχεία διαχειρίζονται αποδοτικά.
 
-**Q: Χρειάζεται να εξάγω το αρχείο για να διαβάσω τα μεταδεδομένα του;**  
-A: Όχι. Τα μεταδεδομένα διαβάζονται απευθείας από τη δομή του αρχείου, διατηρώντας τη λειτουργία γρήγορη και με χαμηλή μνήμη.
+**Q: Πρέπει να εξάγω το αρχείο για να διαβάσω τα μεταδεδομένα του;**  
+A: Όχι. Τα μεταδεδομένα διαβάζονται απευθείας από τη δομή του αρχείου, διατηρώντας τη λειτουργία γρήγορη και χαμηλής μνήμης.
 
-**Q: Πώς να διαχειριστώ κατεστραμμένα αρχεία;**  
-A: Το GroupDocs.Metadata ρίχνει μια συγκεκριμένη `CorruptedArchiveException`. Πιάστε αυτήν την εξαίρεση για να καταγράψετε το πρόβλημα ή να παραλείψετε το προβληματικό αρχείο.
+**Q: Πώς διαχειρίζομαι κατεστραμμένα αρχεία;**  
+A: Το GroupDocs.Metadata ρίχνει ένα συγκεκριμένο `CorruptedArchiveException`. Πιάνετε αυτήν την εξαίρεση για να καταγράψετε το πρόβλημα ή να παραλείψετε το προβληματικό αρχείο.
 
 **Q: Μπορώ να γράψω ή να τροποποιήσω μεταδεδομένα σε αρχείο RAR;**  
-A: Η τρέχουσα έκδοση υποστηρίζει την ανάγνωση και αφαίρεση σχολίων, αλλά δεν επιτρέπει τη δημιουργία νέων μεταδεδομένων σε αρχεία RAR. Για σενάρια επαναγραφής, εξάγετε, τροποποιήστε και δημιουργήστε ξανά το αρχείο.
+A: Η τρέχουσα έκδοση υποστηρίζει την ανάγνωση και την αφαίρεση σχολίων, αλλά δεν επιτρέπει τη δημιουργία νέων μεταδεδομένων σε αρχεία RAR. Για σενάρια εγγραφής, εξάγετε, τροποποιήστε και ξαναδημιουργήστε το αρχείο.
 
 **Q: Τι πρέπει να κάνω αν το αρχείο RAR προστατευμένο με κωδικό δεν ανοίγει;**  
-A: Βεβαιωθείτε ότι ο κωδικός είναι σωστός, ελέγξτε ότι το αρχείο δεν χρησιμοποιεί μη υποστηριζόμενη μέθοδο κρυπτογράφησης, και πιάστε το `InvalidPasswordException` για να παρέχετε ένα φιλικό προς τον χρήστη μήνυμα σφάλματος.
+A: Βεβαιωθείτε ότι ο κωδικός είναι σωστός, ελέγξτε ότι το αρχείο δεν χρησιμοποιεί μη υποστηριζόμενη μέθοδο κρυπτογράφησης και πιάνετε το `InvalidPasswordException` για να παρέχετε φιλικό μήνυμα σφάλματος.
 
-**Q: Είναι η βιβλιοθήκη ασφαλής για νήματα κατά την ταυτόχρονη εξαγωγή μεταδεδομένων;**  
-A: Ναι. Οι παρουσίες του `Archive` μπορούν να χρησιμοποιηθούν με ασφάλεια σε πολλαπλά νήματα, εφόσον κάθε νήμα εργάζεται με τη δική του παρουσία.
+**Q: Είναι η βιβλιοθήκη thread‑safe για ταυτόχρονη εξαγωγή μεταδεδομένων;**  
+A: Ναι. Τα στιγμιότυπα του `Archive` μπορούν να χρησιμοποιηθούν με ασφάλεια σε πολλαπλά νήματα, εφόσον κάθε νήμα εργάζεται με το δικό του στιγμιότυπο.
 
-## Διαθέσιμα μαθήματα
+## Διαθέσιμα tutorials
 
 - [Εξαγωγή μεταδεδομένων RAR αποδοτικά με το GroupDocs.Metadata για Java](./extract-rar-metadata-groupdocs-java/)
 - [Πώς να εξάγετε μεταδεδομένα από αρχεία ZIP χρησιμοποιώντας το GroupDocs.Metadata σε Java: Οδηγός βήμα‑βήμα](./extract-zip-metadata-groupdocs-java-guide/)
@@ -166,17 +169,17 @@ A: Ναι. Οι παρουσίες του `Archive` μπορούν να χρησ
 - [Αναφορά API GroupDocs.Metadata για Java](https://reference.groupdocs.com/metadata/java/)
 - [Λήψη GroupDocs.Metadata για Java](https://releases.groupdocs.com/metadata/java/)
 - [Φόρουμ GroupDocs.Metadata](https://forum.groupdocs.com/c/metadata)
-- [Δωρεάν Υποστήριξη](https://forum.groupdocs.com/)
-- [Προσωρινή Άδεια](https://purchase.groupdocs.com/temporary-license/)
+- [Δωρεάν υποστήριξη](https://forum.groupdocs.com/)
+- [Προσωρινή άδεια](https://purchase.groupdocs.com/temporary-license/)
 
 ---
 
-**Τελευταία ενημέρωση:** 2026-10-17  
+**Τελευταία ενημέρωση:** 2026-12-27  
 **Δοκιμάστηκε με:** GroupDocs.Metadata 23.11 for Java  
 **Συγγραφέας:** GroupDocs
 
-## Σχετικά Μαθήματα
+## Σχετικά tutorials
 
-- [Πώς να εξάγετε σχόλια zip σε Java χρησιμοποιώντας το GroupDocs.Metadata – Οδηγός](/metadata/java/archive-formats/extract-zip-metadata-groupdocs-java-guide/)
-- [Πώς να διαβάσετε την ημερομηνία δημιουργίας σε Java από αρχεία παρουσίασης χρησιμοποιώντας το GroupDocs.Metadata – Οδηγός βήμα‑βήμα](/metadata/java/document-formats/extract-metadata-presentation-groupdocs-metadata-java/)
+- [Πώς να εξάγετε σχόλια zip java χρησιμοποιώντας το GroupDocs.Metadata – Οδηγός](/metadata/java/archive-formats/extract-zip-metadata-groupdocs-java-guide/)
+- [Πώς να διαβάσετε την ημερομηνία δημιουργίας java από αρχεία παρουσίασης χρησιμοποιώντας το GroupDocs.Metadata – Οδηγός βήμα‑βήμα](/metadata/java/document-formats/extract-metadata-presentation-groupdocs-metadata-java/)
 - [Εξαγωγή σχολίων εικόνας JPEG2000 σε Java χρησιμοποιώντας το GroupDocs.Metadata: Οδηγός βήμα‑βήμα](/metadata/java/image-formats/extract-jpeg2000-image-comments-java-groupdocs-metadata/)

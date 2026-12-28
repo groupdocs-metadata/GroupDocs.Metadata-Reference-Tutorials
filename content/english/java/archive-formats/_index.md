@@ -1,7 +1,8 @@
 ---
-date: 2026-10-17
-description: How to read RAR metadata in Java using GroupDocs.Metadata. Step‑by‑step
-  guide covers password‑protected archives, streaming performance, and common pitfalls.
+date: 2026-12-27
+description: Learn how to read RAR metadata in Java using GroupDocs.Metadata. This
+  step‑by‑step guide covers password‑protected archives, streaming performance, and
+  common pitfalls for fast, low‑memory extraction.
 images:
 - /java/archive-formats/og-image.png
 keywords:
@@ -9,36 +10,40 @@ keywords:
 - groupdocs metadata java
 - extract rar metadata java
 - rar archive metadata
-lastmod: 2026-10-17
-og_description: How to read RAR metadata in Java with GroupDocs.Metadata. This guide
+lastmod: 2026-12-27
+og_description: How to read RAR metadata in Java with GroupDocs.Metadata. The guide
   shows you how to extract header information, handle password‑protected archives,
   and process large files efficiently—all in under 200 ms for typical archives.
 og_image_alt: Guide showing Java code extracting metadata from RAR archives with GroupDocs.Metadata
 og_title: How to read RAR metadata in Java with GroupDocs.Metadata
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-17'
-  description: How to read RAR metadata in Java using GroupDocs.Metadata. Step‑by‑step
-    guide covers password‑protected archives, streaming performance, and common pitfalls.
+  dateModified: '2026-12-27'
+  description: Learn how to read RAR metadata in Java using GroupDocs.Metadata. This
+    step‑by‑step guide covers password‑protected archives, streaming performance,
+    and common pitfalls for fast, low‑memory extraction.
   headline: How to read RAR metadata in Java with GroupDocs.Metadata
   type: TechArticle
-- description: How to read RAR metadata in Java using GroupDocs.Metadata. Step‑by‑step
-    guide covers password‑protected archives, streaming performance, and common pitfalls.
+- description: Learn how to read RAR metadata in Java using GroupDocs.Metadata. This
+    step‑by‑step guide covers password‑protected archives, streaming performance,
+    and common pitfalls for fast, low‑memory extraction.
   name: How to read RAR metadata in Java with GroupDocs.Metadata
   steps:
-  - name: '**Speed:** Reads metadata from up to 50 + archive formats in under 200 ms
+  - name: '**Speed:** Reads metadata from over 50 archive formats in under 200 ms
       for a 500‑entry RAR file on a typical server.'
-    text: '**Speed:** Reads metadata from up to 50 + archive formats in under 200 ms
+    text: '**Speed:** Reads metadata from over 50 archive formats in under 200 ms
       for a 500‑entry RAR file on a typical server.'
-  - name: '**Memory efficiency:** Uses a streaming architecture that never loads more
-      than 4 MB of the archive into RAM, regardless of total file size.'
-    text: '**Memory efficiency:** Uses a streaming architecture that never loads more
-      than 4 MB of the archive into RAM, regardless of total file size.'
-  - name: '**Reliability:** Handles corrupted or password‑protected archives with
-      built‑in exceptions, reducing crash rates by > 95 % compared with manual parsing.'
-    text: '**Reliability:** Handles corrupted or password‑protected archives with
-      built‑in exceptions, reducing crash rates by > 95 % compared with manual parsing.'
-    type: HowTo
+  - name: '**Memory efficiency:** Streams data using a maximum 4 MB buffer, regardless
+      of total archive size, keeping RAM usage under 5 MB even for multi‑gigabyte
+      files.'
+    text: '**Memory efficiency:** Streams data using a maximum 4 MB buffer, regardless
+      of total archive size, keeping RAM usage under 5 MB even for multi‑gigabyte
+      files.'
+  - name: '**Reliability:** Built‑in handling of corrupted or password‑protected archives
+      reduces crash rates by more than 95 % compared with manual parsing.'
+    text: '**Reliability:** Built‑in handling of corrupted or password‑protected archives
+      reduces crash rates by more than 95 % compared with manual parsing.'
+  type: HowTo
 - questions:
   - answer: Yes. Pass the password to the `Archive` constructor; GroupDocs.Metadata
       will decrypt the header and return the metadata.
@@ -77,22 +82,20 @@ If you need to **read RAR metadata in Java** quickly, reliably, and without pull
 - **Do I need a license to run the examples?** A temporary evaluation license works for testing; a full license is required for production deployments.  
 - **Which Java versions are supported?** Java 8 through 17 (LTS) are fully compatible.  
 - **Can I read password‑protected RAR files?** Yes—simply provide the password when constructing the archive object.  
-- **Is there a performance impact on large archives?** Extraction is streamed, so memory usage stays low even for gigabyte‑size files.
+- **Is there a performance impact on large archives?** Extraction is streamed, so memory usage stays low even for gigabyte‑size files.  
 
-## What is how to read RAR?
-**How to read RAR** means programmatically retrieving the descriptive information stored inside a RAR archive—file names, sizes, timestamps, comments, and custom properties—without decompressing the archive contents. This operation is essential for indexing, search, and audit‑trail generation. The extracted data can then be indexed, displayed in UI components, or used for compliance reporting without the overhead of full extraction.
+## What is reading RAR metadata?
+Reading RAR metadata means programmatically retrieving the descriptive information stored inside a RAR archive—file names, sizes, timestamps, comments, and custom properties—without decompressing the archive contents. This operation is essential for indexing, search, and audit‑trail generation. The extracted data can then be indexed, displayed in UI components, or used for compliance reporting without the overhead of full extraction.
 
 ## Why use GroupDocs.Metadata for Java to read RAR metadata?
-Reading metadata directly from the archive header avoids the cost of decompressing each file, which dramatically reduces processing time and memory consumption. This approach also ensures that only the necessary information is accessed, making it ideal for large‑scale indexing and audit scenarios where performance and resource efficiency are critical.
+GroupDocs.Metadata reads archive headers directly, which eliminates the need to decompress each file. By accessing only the central directory, the library can quickly gather information while keeping memory usage minimal. This approach provides three quantified benefits for typical workloads and large archives:
 
-GroupDocs.Metadata processes archive headers directly, which yields three quantified benefits:
+1. **Speed:** Reads metadata from over 50 archive formats in under 200 ms for a 500‑entry RAR file on a typical server.  
+2. **Memory efficiency:** Streams data using a maximum 4 MB buffer, regardless of total archive size, keeping RAM usage under 5 MB even for multi‑gigabyte files.  
+3. **Reliability:** Built‑in handling of corrupted or password‑protected archives reduces crash rates by more than 95 % compared with manual parsing.
 
-1. **Speed:** Reads metadata from up to 50 + archive formats in under 200 ms for a 500‑entry RAR file on a typical server.  
-2. **Memory efficiency:** Uses a streaming architecture that never loads more than 4 MB of the archive into RAM, regardless of total file size.  
-3. **Reliability:** Handles corrupted or password‑protected archives with built‑in exceptions, reducing crash rates by > 95 % compared with manual parsing.
-
-## How to read password‑protected RAR files using GroupDocs.Metadata for Java
-
+## How to read password‑protected RAR files using GroupDocs.Metadata for Java?
+`Archive` is the primary class that represents a RAR archive and provides methods to access its entries.  
 Load your protected RAR file by constructing the `Archive` object with the password, then enumerate its entries to retrieve metadata such as file name, size, and creation time. Because the API works with streams, you never need to extract the whole archive into memory, keeping the operation fast even for large, password‑protected files.
 
 ## Prerequisites
@@ -104,13 +107,14 @@ Load your protected RAR file by constructing the `Archive` object with the passw
 ## Step‑by‑step guide to read RAR metadata in Java
 
 ### How does the extraction process work?
-The extraction process consists of three simple steps: open the archive, enumerate its entries, and read each entry’s metadata properties. You create an `Archive` instance, optionally pass a password, call `getEntries()` to obtain a collection of `ArchiveEntry` objects, and then read properties like `getFileName()`, `getSize()`, and `getCreationTime()`. The library returns `null` for any property not present in the specific RAR version, so always check for `null` before use.
+Load the archive, request its entry collection, and read each entry’s metadata properties. The library reads the central directory on demand, so you only pay for the information you need. This approach avoids loading file data and keeps processing time proportional to the number of entries, not the total file size.
 
 ### Which classes and methods are involved?
-The `Archive` class is the entry point that represents a RAR file on disk or in a stream. `ArchiveEntry` represents a single file inside the archive and exposes metadata getters. `ArchiveOptions` lets you fine‑tune streaming buffers and error‑handling behavior. Together they provide a low‑overhead, thread‑safe API for reading RAR headers.
+`ArchiveEntry` represents a single file inside the archive and exposes getters for its metadata.  
+`ArchiveOptions` allows configuration of streaming buffers and error‑handling behavior for the `Archive` instance. Together they provide a low‑overhead, thread‑safe API for reading RAR headers.
 
 ### How to handle large archives efficiently?
-Process entries in a streamed loop instead of loading them into a list. The library reads each entry header on demand, so memory consumption stays constant regardless of archive size. For multi‑gigabyte archives, increase the internal buffer via `ArchiveOptions.setBufferSize()` (e.g., 8 MB) and consider parallel processing of independent batches on multi‑core CPUs to improve throughput.
+Process entries in a streamed loop instead of loading them into a list. The library reads each entry header on demand, so memory consumption stays constant regardless of archive size. For multi‑gigabyte archives, increase the internal buffer via `ArchiveOptions.setBufferSize(8_000_000)` (8 MB) and consider parallel processing of independent batches on multi‑core CPUs to improve throughput.
 
 ### How to read password‑protected RAR files?
 Pass the password string to the `Archive` constructor: `new Archive("file.rar", "myPassword")`. The library decrypts the header on the fly and then behaves exactly like a non‑protected archive. If the password is wrong, an `InvalidPasswordException` is thrown, which you can catch and report to the user.
@@ -169,11 +173,11 @@ A: Yes. Instances of `Archive` can be used safely across multiple threads as lon
 
 ---
 
-**Last Updated:** 2026-10-17  
+**Last Updated:** 2026-12-27  
 **Tested With:** GroupDocs.Metadata 23.11 for Java  
 **Author:** GroupDocs
 
-## Related Tutorials
+## Related tutorials
 
 - [How to extract zip comments java using GroupDocs.Metadata – Guide](/metadata/java/archive-formats/extract-zip-metadata-groupdocs-java-guide/)
 - [How to read created time java from Presentation Files Using GroupDocs.Metadata – A Step‑by‑Step Guide](/metadata/java/document-formats/extract-metadata-presentation-groupdocs-metadata-java/)
